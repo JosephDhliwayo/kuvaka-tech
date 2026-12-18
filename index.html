@@ -5,1377 +5,716 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Kuvaka Tech: Building Smarter Digital Solutions for Africa</title>
 <meta name="description" content="Kuvaka Tech builds smarter digital solutions for African businesses, schools, homes, farms and NGOs, covering connectivity, cybersecurity, websites &amp; software, AI automation, and smart technology." />
+<meta name="theme-color" content="#0d1b3d" />
+<meta property="og:title" content="Kuvaka Tech" />
+<meta property="og:description" content="Websites, apps, AI automation, cybersecurity, smart technology and connectivity for businesses, schools, homes, farms and NGOs." />
+<meta property="og:image" content="https://kuvaka.tech/logo.png" />
 <link rel="icon" href="logo-icon.png" type="image/png" />
 <link rel="apple-touch-icon" href="logo-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* ---------- tokens: fixed navy theme (no light mode) ---------- */
   :root{
-    --ink: #F3F6FB;
-    --ink-soft: #AEBBD1;
-    --paper: rgba(255,255,255,0.045);
-    --mist: rgba(255,255,255,0.08);
-    --line: rgba(255,255,255,0.14);
-    --teal-700: #bfdbfe;
-    --teal-600: #60a5fa;
-    --teal-500: #3b82f6;
-    --teal-100: rgba(96,165,250,0.14);
-    --gold-500: #FBBF24;
-    --on-teal: #FFFFFF;
-    /* glow-glass panel surfaces (starter / contact bands) */
-    --deep-1: rgba(59,130,246,0.14);
-    --deep-2: rgba(30,64,175,0.4);
-    --shadow: 0 20px 50px -20px rgba(37,99,235,0.5);
+    --bg-1:#070f24; --bg-2:#0d1b3d; --bg-3:#16306b;
+    --ink:#f3f6fb; --ink-soft:#b4c1d8; --ink-faint:#8696b3;
+    --accent:#60a5fa; --accent-strong:#3b82f6; --accent-deep:#1d4ed8; --gold:#fbbf24;
+    --glass:rgba(255,255,255,0.06); --glass-strong:rgba(255,255,255,0.09);
+    --edge:rgba(255,255,255,0.14); --edge-soft:rgba(255,255,255,0.08);
+    --radius:22px;
   }
-
-  *{ box-sizing: border-box; }
-  html{ -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; scroll-padding-top:96px; }
   body{
-    margin: 0;
-    background: linear-gradient(135deg,#0b1730 0%,#14285a 55%,#1e3a8a 100%);
-    color: var(--ink);
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+    margin:0; color:var(--ink); line-height:1.55;
+    font-family:'Geist',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background:linear-gradient(160deg,var(--bg-1) 0%,var(--bg-2) 50%,var(--bg-3) 100%) fixed;
+    min-height:100vh;
   }
-  img, svg{ display:block; max-width: 100%; }
-  a{ color: inherit; }
-  .wrap{
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 clamp(24px, 6vw, 56px);
+  /* soft glows behind the glass */
+  .glows{ position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  .glows span{ position:absolute; border-radius:50%; filter:blur(90px); opacity:.55; }
+  .glows .g1{ width:520px; height:520px; left:-140px; top:-120px; background:#2563eb; opacity:.42; }
+  .glows .g2{ width:460px; height:460px; right:-120px; top:30%; background:#0ea5e9; opacity:.22; }
+  .glows .g3{ width:560px; height:560px; left:25%; bottom:-260px; background:#1e40af; opacity:.45; }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  h1,h2,h3{ margin:0; font-weight:800; letter-spacing:-0.025em; text-wrap:balance; }
+  p{ margin:0; }
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 clamp(20px,5vw,48px); }
+  .muted{ color:var(--ink-soft); }
+  .eyebrow{ font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+
+  .glass{
+    background:linear-gradient(180deg,var(--glass-strong),var(--glass));
+    border:1px solid var(--edge);
+    border-radius:var(--radius);
+    backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 24px 48px -28px rgba(2,6,23,.8);
   }
-  h1,h2,h3{
-    font-family: 'Geist', "Helvetica Neue", Arial, sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-    margin: 0;
-  }
-  .eyebrow{
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: var(--teal-600);
-    text-transform: uppercase;
-  }
-  #bg-canvas-wrap{ position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-  #bg-canvas{ display: block; width: 100%; height: 100%; }
-  .feature, .plan, .menu, .spec, .work-card, .example-card, .pillar-link, .segment-card{
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  }
+
   .btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 1rem;
-    padding: 15px 28px;
-    border-radius: 999px;
-    text-decoration: none;
-    border: 1px solid transparent;
-    transition: transform 0.18s cubic-bezier(.2,.8,.2,1), box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    cursor: pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    font:inherit; font-weight:700; font-size:.98rem; padding:14px 24px; border-radius:999px;
+    text-decoration:none; border:1px solid transparent; cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
   }
-  .btn:focus-visible{ outline: 3px solid var(--teal-500); outline-offset: 3px; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  .btn-primary{ background:linear-gradient(90deg,var(--accent-deep),var(--accent-strong)); color:#fff; box-shadow:0 18px 40px -18px rgba(37,99,235,.9); }
+  .btn-glass{ background:rgba(255,255,255,.06); border-color:var(--edge); color:var(--ink); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .btn-sm{ padding:10px 18px; font-size:.88rem; }
   @media (hover:hover){
-    .btn:hover{ transform: translateY(-3px); }
-    .btn-primary:hover{ box-shadow: 0 28px 50px -18px rgba(37,99,235,0.65); }
-    .btn-ghost:hover{ border-color: var(--teal-500); color: var(--teal-700); }
-  }
-  .btn:active{ transform: translateY(-1px) scale(0.98); }
-  .btn-primary{ background: linear-gradient(90deg,#1e40af,#3b82f6); color: var(--on-teal); box-shadow: var(--shadow); }
-  .btn-ghost{ background: transparent; color: var(--ink); border-color: var(--line); }
-  .btn-sm{ padding: 10px 20px; font-size: 0.88rem; }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation: none !important; transition: none !important; }
+    .btn:hover{ transform:translateY(-2px); }
+    .btn-glass:hover{ border-color:rgba(255,255,255,.3); background:rgba(255,255,255,.1); }
   }
 
-  /* ---------- header ---------- */
-  header{
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(11,23,48,0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-  .header-row{ display:flex; align-items:center; justify-content:space-between; gap: 20px; }
-  .logo{ display:flex; align-items:center; gap: 12px; text-decoration:none; flex-shrink:0; }
-  .logo-mark{
-    width: 44px; height: 44px; border-radius: 11px;
-    overflow: hidden;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid var(--line);
-    flex-shrink: 0;
-    transition: transform 0.25s cubic-bezier(.2,.8,.2,1);
-  }
-  .logo-mark img{ width: 100%; height: 100%; object-fit: cover; display:block; }
-  @media (hover:hover){ .logo:hover .logo-mark{ transform: rotate(-8deg) scale(1.06); } }
-  .logo-text{ line-height: 1.15; }
-  .logo-text strong{ display:block; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); }
-  .logo-text span{ display:block; font-size: 0.64rem; letter-spacing: 0.08em; color: var(--ink-soft); }
-  .nav{ display:flex; align-items:center; gap: 26px; list-style:none; margin:0; padding:0; }
-  .nav a{
-    font-size: 0.86rem; font-weight: 700; text-decoration:none; color: var(--ink-soft);
-    transition: color 0.18s ease;
-  }
-  @media (hover:hover){ .nav a:hover{ color: var(--teal-600); } }
-  .header-actions{ display:flex; align-items:center; gap: 14px; }
-  @media (max-width: 880px){ .nav{ display:none; } }
-
-  .menu-toggle{
-    display:none; align-items:center; justify-content:center;
-    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
-    background: rgba(255,255,255,0.06); border: 1px solid var(--line);
-    color: var(--ink); cursor: pointer; padding: 0;
-  }
-  @media (max-width: 880px){ .menu-toggle{ display:inline-flex; } }
-  .menu-toggle .icon-close{ display:none; }
-  .menu-toggle[aria-expanded="true"] .icon-menu{ display:none; }
-  .menu-toggle[aria-expanded="true"] .icon-close{ display:block; }
-
-  .mobile-nav{ display:none; }
-  .mobile-nav.open{
-    display:flex; flex-direction:column;
-    position:absolute; left:0; right:0; top:100%;
-    background: rgba(11,23,48,0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-    padding: 4px clamp(24px, 6vw, 56px) 12px;
-    list-style:none; margin:0;
-  }
-  .mobile-nav a{
-    display:block; padding: 13px 2px; font-size: 0.98rem; font-weight: 700;
-    color: var(--ink); text-decoration:none; border-bottom: 1px solid var(--line);
-  }
-  .mobile-nav li:last-child a{ border-bottom: none; }
-  @media (hover:hover){ .mobile-nav a:hover{ color: var(--teal-600); } }
-
-  /* ---------- hero ---------- */
-  .hero{ padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 6vw, 72px); }
-  .hero-grid{
-    display:grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: clamp(32px, 6vw, 64px);
-    align-items: center;
-  }
-  @media (max-width: 860px){ .hero-grid{ grid-template-columns: 1fr; } }
-  .hero h1{
-    font-size: clamp(2.3rem, 5.6vw, 3.9rem);
-    line-height: 1.02;
-  }
-  .hero h1 .lead{ color: var(--ink); display:block; }
-  .hero h1 .accent{
-    display:block;
-    background: linear-gradient(90deg,#60a5fa 0%,#93c5fd 45%,#bfdbfe 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero-sub{ margin: 22px 0 0; color: var(--ink-soft); font-size: 1.08rem; max-width: 50ch; }
-  .hero-cta{ display:flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-
-  .pillar-tags{ display:inline-flex; flex-wrap:wrap; gap: 8px 10px; margin-top: 20px; }
-  .pillar-tags span{
-    font-size: 0.78rem; font-weight: 700; color: var(--teal-700);
-    background: var(--teal-100); padding: 5px 12px; border-radius: 999px;
+  /* header */
+  .site-header{ position:sticky; top:14px; z-index:30; margin-top:14px; }
+  .bar{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 10px 10px 16px; border-radius:999px; }
+  .logo{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo img{ width:38px; height:38px; border-radius:10px; border:1px solid var(--edge-soft); }
+  .logo strong{ display:block; font-size:1rem; letter-spacing:-.01em; }
+  .logo small{ display:block; font-size:.62rem; letter-spacing:.08em; color:var(--ink-faint); }
+  .nav{ display:flex; gap:4px; list-style:none; margin:0; padding:0; }
+  .nav a{ display:block; padding:8px 14px; border-radius:999px; text-decoration:none; font-size:.92rem; font-weight:600; color:var(--ink-soft); transition:background .15s, color .15s; }
+  @media (hover:hover){ .nav a:hover{ background:rgba(255,255,255,.08); color:var(--ink); } }
+  .bar-actions{ display:flex; align-items:center; gap:8px; }
+  .menu-btn{ display:none; width:42px; height:42px; border-radius:50%; border:1px solid var(--edge); background:rgba(255,255,255,.06); color:var(--ink); align-items:center; justify-content:center; cursor:pointer; }
+  .menu-btn .x{ display:none; }
+  .menu-btn[aria-expanded="true"] .x{ display:block; }
+  .menu-btn[aria-expanded="true"] .m{ display:none; }
+  .mobile-nav{ display:none; list-style:none; margin:10px 0 0; padding:8px; }
+  .mobile-nav.open{ display:block; }
+  .mobile-nav a{ display:block; padding:12px 14px; border-radius:14px; text-decoration:none; font-weight:600; }
+  @media (max-width:860px){
+    .nav{ display:none; } .menu-btn{ display:inline-flex; }
+    .bar-actions .btn{ display:none; }
   }
 
-  .rig{ position: relative; transition: transform 0.4s cubic-bezier(.2,.8,.2,1); }
-  .rig svg{ width: 100%; height: auto; }
-  @media (hover:hover){ .rig:hover{ transform: translateY(-6px) rotate(0.4deg); } }
+  main > section.wrap{ margin-top:clamp(64px,9vw,112px); }
+  .head{ max-width:640px; margin-bottom:clamp(26px,4vw,40px); }
+  .head h2{ font-size:clamp(1.7rem,3.4vw,2.4rem); margin-top:10px; }
+  .head p.muted{ margin-top:12px; font-size:1.04rem; }
 
-  /* ---------- pillar quick-nav ---------- */
-  .pillar-strip{
-    display:grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
-    background: var(--line); border: 1px solid var(--line); border-radius: 22px;
-    overflow:hidden; margin: 0 0 clamp(56px, 8vw, 96px);
-  }
-  @media (max-width: 900px){ .pillar-strip{ grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 560px){ .pillar-strip{ grid-template-columns: repeat(2, 1fr); } }
-  .pillar-link{
-    background: var(--paper); padding: 20px 14px; text-decoration:none; color: var(--ink);
-    display:flex; flex-direction:column; align-items:center; text-align:center; gap: 10px;
-    transition: background 0.18s ease, transform 0.18s ease;
-  }
-  .pillar-link .icon{
-    width: 40px; height: 40px; border-radius: 12px;
-    background: var(--teal-100); color: var(--teal-600);
-    display:flex; align-items:center; justify-content:center;
-    transition: transform 0.25s cubic-bezier(.2,.8,.2,1), background 0.2s ease, color 0.2s ease;
-  }
-  .pillar-link span.label{ font-size: 0.82rem; font-weight: 800; }
+  /* hero */
+  main > section.wrap.hero{ margin-top:clamp(48px,8vw,96px); }
+  .hero-grid{ display:grid; grid-template-columns:1.25fr .9fr; gap:clamp(28px,5vw,56px); align-items:center; }
+  .hero h1{ font-size:clamp(2.3rem,5.4vw,3.9rem); line-height:1.04; margin-top:16px; }
+  .hero h1 .soft{ display:block; background:linear-gradient(90deg,#93c5fd,#60a5fa 60%,#a5b4fc); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero .lede{ margin-top:20px; font-size:clamp(1.02rem,1.6vw,1.15rem); max-width:54ch; }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+  .stats{ padding:10px; display:grid; gap:8px; }
+  .stat{ display:flex; align-items:center; gap:14px; padding:16px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid var(--edge-soft); }
+  .stat .ic, .service .ic, .seg .ic, .why .ic{ width:44px; height:44px; flex-shrink:0; border-radius:12px; display:grid; place-items:center; color:var(--accent); background:rgba(96,165,250,.12); border:1px solid rgba(96,165,250,.22); }
+  .stat b{ display:block; font-size:1.25rem; letter-spacing:-.02em; }
+  .stat span{ display:block; font-size:.86rem; color:var(--ink-soft); }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  /* services */
+  .services{ display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
+  .service{ grid-column:span 2; padding:24px; display:flex; flex-direction:column; gap:10px; }
+  .service:nth-child(4), .service:nth-child(5){ grid-column:span 3; }
+  .service-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .from{ font-size:.8rem; font-weight:700; color:var(--accent); padding:5px 10px; border-radius:999px; background:rgba(96,165,250,.1); border:1px solid rgba(96,165,250,.2); }
+  .service h3{ font-size:1.2rem; }
+  details{ margin-top:auto; padding-top:8px; }
+  summary{ list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:.92rem; color:var(--ink); padding:8px 0; }
+  summary::-webkit-details-marker{ display:none; }
+  .chev{ transition:transform .2s; }
+  details[open] .chev{ transform:rotate(180deg); }
+  .price-list{ list-style:none; margin:8px 0 0; padding:0; border-top:1px solid var(--edge-soft); }
+  .price-list li{ display:flex; justify-content:space-between; gap:14px; padding:12px 0; border-bottom:1px solid var(--edge-soft); }
+  .price-list .t{ font-weight:700; font-size:.93rem; }
+  .price-list .d{ font-size:.84rem; color:var(--ink-soft); margin-top:2px; }
+  .price-list .p{ font-size:.84rem; font-weight:700; color:var(--accent); white-space:nowrap; text-align:right; }
+  .note{ margin-top:12px; font-size:.82rem; color:var(--ink-faint); }
+  @media (max-width:980px){ .services{ grid-template-columns:1fr 1fr; } .service, .service:nth-child(4), .service:nth-child(5){ grid-column:span 1; } .service:nth-child(5){ grid-column:span 2; } }
+  @media (max-width:640px){ .services{ grid-template-columns:1fr; } .service:nth-child(5){ grid-column:span 1; } .price-list li{ flex-direction:column; gap:4px; } .price-list .p{ text-align:left; } }
+
+  /* who we serve */
+  .segs{ display:grid; grid-template-columns:repeat(5,1fr); padding:8px; }
+  .seg{ padding:18px 16px; display:flex; flex-direction:column; gap:10px; }
+  .seg + .seg{ border-left:1px solid var(--edge-soft); }
+  .seg h3{ font-size:1rem; }
+  .seg p{ font-size:.88rem; color:var(--ink-soft); }
+  @media (max-width:900px){ .segs{ grid-template-columns:1fr 1fr; } .seg + .seg{ border-left:0; } .seg{ border-top:1px solid var(--edge-soft); } .seg:nth-child(-n+2){ border-top:0; } }
+  @media (max-width:520px){ .segs{ grid-template-columns:1fr; } .seg:nth-child(2){ border-top:1px solid var(--edge-soft); } }
+
+  /* starter */
+  .starter{ display:grid; grid-template-columns:1.4fr 1fr; gap:clamp(20px,4vw,40px); align-items:center; padding:clamp(26px,4.5vw,48px); position:relative; overflow:hidden; }
+  .starter::before{ content:""; position:absolute; width:380px; height:380px; right:-80px; top:-120px; border-radius:50%; background:#3b82f6; filter:blur(100px); opacity:.35; z-index:-1; }
+  .starter h2{ font-size:clamp(1.6rem,3.2vw,2.2rem); margin-top:10px; }
+  .starter .muted{ margin-top:12px; }
+  .ticks{ list-style:none; margin:18px 0 0; padding:0; display:grid; gap:10px; }
+  .ticks li{ display:flex; gap:10px; align-items:flex-start; font-size:.94rem; }
+  .ticks svg{ color:var(--accent); flex-shrink:0; margin-top:3px; }
+  .starter .ticks{ grid-template-columns:1fr 1fr; }
+  .price-card{ padding:26px; border-radius:18px; background:rgba(255,255,255,.06); border:1px solid var(--edge); text-align:left; }
+  .price-card .num{ font-size:2.8rem; font-weight:800; letter-spacing:-.03em; }
+  .price-card .per{ color:var(--ink-soft); font-weight:600; margin-left:6px; }
+  .price-card p{ color:var(--ink-soft); font-size:.92rem; margin:8px 0 20px; }
+  .price-card .btn{ width:100%; }
+  @media (max-width:860px){ .starter{ grid-template-columns:1fr; } }
+  @media (max-width:520px){ .starter .ticks{ grid-template-columns:1fr; } }
+
+  /* featured work */
+  .feats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .feat{ padding:26px; display:flex; flex-direction:column; gap:10px; }
+  .tag{ font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+  .feat h3{ font-size:1.35rem; }
+  .award{ display:flex; gap:8px; align-items:flex-start; font-size:.82rem; font-weight:600; color:var(--gold); }
+  .award svg{ flex-shrink:0; margin-top:2px; }
+  .feat .ticks{ margin:6px 0 8px; }
+  .link{ margin-top:auto; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:.92rem; text-decoration:none; color:var(--accent); }
+  @media (hover:hover){ .link:hover{ color:#93c5fd; } }
+  @media (max-width:900px){ .feats{ grid-template-columns:1fr; } }
+
+  /* all projects */
+  .filters{ display:flex; flex-wrap:wrap; gap:8px; margin:clamp(36px,5vw,52px) 0 18px; }
+  .filters button{ font:inherit; font-size:.88rem; font-weight:600; padding:9px 16px; border-radius:999px; cursor:pointer; color:var(--ink-soft); background:rgba(255,255,255,.04); border:1px solid var(--edge-soft); transition:all .15s; }
+  .filters button[aria-pressed="true"]{ color:#fff; background:rgba(59,130,246,.28); border-color:rgba(96,165,250,.55); }
+  @media (hover:hover){ .filters button:hover{ color:var(--ink); border-color:var(--edge); } }
+  .filters .count{ opacity:.6; margin-left:4px; font-weight:500; }
+  .projects{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .proj{ position:relative; padding:18px 18px 16px; border-radius:18px; text-decoration:none; display:flex; flex-direction:column; gap:6px; min-height:118px; transition:transform .18s ease, border-color .18s ease; }
+  .proj .tag{ font-size:.66rem; padding-right:28px; }
+  .proj h3{ font-size:1rem; }
+  .proj .sub{ font-size:.8rem; color:var(--ink-faint); word-break:break-word; margin-top:auto; }
+  .proj .go{ position:absolute; top:16px; right:16px; color:var(--ink-faint); transition:transform .18s, color .18s; }
+  .proj .pill{ position:absolute; top:14px; right:14px; font-size:.62rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:999px; border:1px solid var(--edge); color:var(--ink-soft); }
+  .proj.static .tag{ padding-right:88px; }
+  .proj[hidden]{ display:none; }
   @media (hover:hover){
-    .pillar-link:hover{ background: var(--mist); transform: translateY(-2px); }
-    .pillar-link:hover .icon{ background: var(--teal-600); color: var(--on-teal); transform: scale(1.1) rotate(-6deg); }
+    a.proj:hover{ transform:translateY(-3px); border-color:rgba(96,165,250,.55); }
+    a.proj:hover .go{ color:var(--accent); transform:translate(2px,-2px); }
   }
+  @media (max-width:980px){ .projects{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:720px){ .projects{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:340px){ .projects{ grid-template-columns:1fr; } }
+  @media (max-width:460px){ .proj{ padding:14px; min-height:104px; } .proj.static .tag{ padding-right:0; margin-top:22px; } }
 
-  /* ---------- segments (businesses/schools/homes/farms/ngos) ---------- */
-  .segments{
-    display:grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
-    margin-bottom: clamp(56px, 8vw, 96px);
-  }
-  @media (max-width: 980px){ .segments{ grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 620px){ .segments{ grid-template-columns: repeat(2, 1fr); } }
-  .segment-card{
-    background: var(--mist); border: 1px solid var(--line); border-radius: 18px;
-    padding: 20px 18px; display:flex; flex-direction:column; gap: 10px;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-  @media (hover:hover){ .segment-card:hover{ border-color: var(--teal-500); transform: translateY(-3px); } }
-  .segment-card .icon{ color: var(--teal-600); }
-  .segment-card h3{ font-size: 0.92rem; font-family: inherit; font-weight: 800; }
-  .segment-card p{ margin:0; font-size: 0.82rem; color: var(--ink-soft); line-height:1.45; }
+  /* why + contact */
+  .whys{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .why{ padding:24px; display:flex; gap:16px; align-items:flex-start; }
+  .why h3{ font-size:1.02rem; }
+  .why p{ font-size:.9rem; color:var(--ink-soft); margin-top:6px; }
+  @media (max-width:900px){ .whys{ grid-template-columns:1fr; } }
+  .contact{ display:grid; grid-template-columns:1.3fr 1fr; gap:clamp(24px,4vw,48px); align-items:center; padding:clamp(28px,5vw,52px); position:relative; overflow:hidden; }
+  .contact::before{ content:""; position:absolute; width:420px; height:420px; left:-140px; bottom:-200px; border-radius:50%; background:#2563eb; filter:blur(110px); opacity:.4; z-index:-1; }
+  .contact h2{ font-size:clamp(1.7rem,3.4vw,2.4rem); margin-top:10px; }
+  .contact .muted{ margin-top:12px; }
+  .contact-list{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  .contact-list a{ display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:16px; text-decoration:none; background:rgba(255,255,255,.05); border:1px solid var(--edge-soft); transition:border-color .15s, background .15s; }
+  .contact-list a .ic{ width:38px; height:38px; border-radius:10px; display:grid; place-items:center; background:rgba(34,197,94,.14); color:#4ade80; border:1px solid rgba(74,222,128,.25); flex-shrink:0; }
+  .contact-list b{ display:block; }
+  .contact-list span{ display:block; font-size:.82rem; color:var(--ink-soft); }
+  @media (hover:hover){ .contact-list a:hover{ border-color:var(--edge); background:rgba(255,255,255,.08); } }
+  @media (max-width:860px){ .contact{ grid-template-columns:1fr; } }
 
-  /* ---------- section heads ---------- */
-  .section-head{ max-width: 62ch; margin-bottom: clamp(28px, 4vw, 44px); }
-  .section-head h2{ font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-top: 8px; }
-  .section-head p.lede{ margin: 10px 0 0; color: var(--ink-soft); font-size: 1.02rem; max-width: 62ch; }
-  .division{ padding: clamp(40px, 6vw, 64px) 0; border-top: 1px solid var(--line); }
-  .division .division-num{ font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; color: var(--ink-soft); }
+  footer{ padding:clamp(48px,7vw,80px) 0 36px; }
+  .foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:24px; border-top:1px solid var(--edge-soft); font-size:.86rem; color:var(--ink-faint); }
+  .foot nav{ display:flex; gap:18px; }
+  .foot a{ text-decoration:none; color:var(--ink-soft); }
+  @media (hover:hover){ .foot a:hover{ color:var(--ink); } }
 
-  /* ---------- starter package band ---------- */
-  .starter{
-    background: linear-gradient(135deg, var(--deep-1), var(--deep-2));
-    border: 1px solid rgba(96,165,250,0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    color: #fff; border-radius: 28px; padding: clamp(32px, 6vw, 52px);
-    display:grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(28px,5vw,48px);
-    margin-bottom: clamp(56px, 8vw, 96px); position: relative; overflow:hidden;
-    box-shadow: var(--shadow);
-  }
-  @media (max-width: 780px){ .starter{ grid-template-columns: 1fr; } }
-  .starter .eyebrow{ color: #93c5fd; }
-  .starter h2{ color:#fff; font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin-top:8px; }
-  .starter p.lede{ color:#C7D6EA; max-width: 48ch; margin: 12px 0 0; }
-  .starter ul{ list-style:none; margin: 20px 0 0; padding:0; display:grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
-  .starter li{ display:flex; gap: 9px; font-size: 0.9rem; color:#DCE7F5; }
-  .starter li svg{ flex-shrink:0; margin-top:3px; color: var(--gold-500); }
-  @media (max-width: 480px){ .starter ul{ grid-template-columns: 1fr; } }
-  .starter-card{
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 20px; padding: 28px; display:flex; flex-direction:column; gap: 14px; justify-content:center;
-  }
-  .starter-card .plan-price{ display:flex; align-items:baseline; gap:6px; }
-  .starter-card .num{ font-size: clamp(2rem, 4vw, 2.6rem); font-weight:900; font-family:'Geist',Arial,sans-serif; }
-  .starter-card .per{ font-size: 0.82rem; color:#C7D6EA; }
-  .starter-card .setup{ font-size: 0.86rem; color:#C7D6EA; }
-  .starter-card .btn-primary{ background:#fff; color: #0b1730; box-shadow:none; justify-content:center; }
-
-  /* ---------- features grid (reused for division highlights) ---------- */
-  .features{
-    display:grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
-    background: var(--line); border: 1px solid var(--line); border-radius: 22px;
-    overflow: hidden; margin-bottom: clamp(28px, 4vw, 36px);
-  }
-  @media (max-width: 640px){ .features{ grid-template-columns: 1fr; } }
-  .feature{
-    background: var(--paper); padding: clamp(22px, 3.5vw, 28px);
-    display:flex; gap: 16px; position: relative; z-index: 0;
-    transition: background 0.2s ease;
-  }
-  .feature .icon{
-    flex-shrink: 0; width: 44px; height: 44px; border-radius: 13px;
-    background: var(--teal-100); color: var(--teal-600);
-    display:flex; align-items:center; justify-content:center;
-    transition: transform 0.25s cubic-bezier(.2,.8,.2,1), background 0.2s ease, color 0.2s ease;
-  }
-  @media (hover:hover){
-    .feature:hover{ background: var(--mist); z-index: 1; }
-    .feature:hover .icon{ transform: scale(1.12) rotate(-6deg); background: var(--teal-600); color: var(--on-teal); }
-  }
-  .feature h3{ font-size: 0.98rem; letter-spacing: 0.01em; margin-bottom: 4px; }
-  .feature p{ margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
-
-  /* ---------- plan cards ---------- */
-  .plans{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 20px; }
-  @media (max-width: 900px){ .plans{ grid-template-columns: 1fr; } }
-  .plans.cols-4{ grid-template-columns: repeat(4,1fr); }
-  @media (max-width: 980px){ .plans.cols-4{ grid-template-columns: repeat(2,1fr); } }
-  @media (max-width: 560px){ .plans.cols-4{ grid-template-columns: 1fr; } }
-  .plan{
-    background: var(--paper); border: 1px solid var(--line); border-radius: 22px;
-    padding: clamp(22px, 3vw, 28px); display:flex; flex-direction:column; gap: 14px;
-    transition: transform 0.22s cubic-bezier(.2,.8,.2,1), box-shadow 0.22s ease, border-color 0.22s ease;
-  }
-  @media (hover:hover){ .plan:hover{ transform: translateY(-6px); border-color: var(--teal-500); box-shadow: var(--shadow); } }
-  .plan.featured{ border-color: var(--teal-600); box-shadow: var(--shadow); position: relative; }
-  .plan .flag{
-    position:absolute; top: -13px; left: 24px; background: var(--teal-600); color: var(--on-teal);
-    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; padding: 5px 12px; border-radius: 999px;
-  }
-  .plan .plan-name{ font-size: 1.05rem; font-weight: 800; margin: 0; }
-  .plan .plan-for{ margin: 2px 0 0; font-size: 0.83rem; color: var(--ink-soft); }
-  .plan .plan-price{ display:flex; align-items:baseline; gap: 6px; margin-top: 2px; }
-  .plan .plan-price .num{ font-size: 1.7rem; font-weight: 900; font-family: 'Geist', Arial, sans-serif; }
-  .plan .plan-price .per{ font-size: 0.8rem; color: var(--ink-soft); }
-  .plan ul{ list-style:none; margin: 0; padding: 0; display:flex; flex-direction:column; gap: 9px; flex: 1; }
-  .plan li{ display:flex; gap: 9px; font-size: 0.87rem; color: var(--ink-soft); line-height: 1.4; }
-  .plan li svg{ flex-shrink: 0; margin-top: 3px; color: var(--teal-600); }
-  .plan .btn{ align-self: flex-start; margin-top: 4px; padding: 11px 22px; font-size: 0.88rem; }
-
-  /* ---------- menu rows (à la carte) ---------- */
-  .menu{ border: 1px solid var(--line); border-radius: 20px; background: var(--paper); overflow: hidden; margin-bottom: 8px; }
-  .menu-row{
-    display:flex; justify-content:space-between; gap: 20px; align-items:flex-start;
-    padding: 16px clamp(20px, 3vw, 26px); border-bottom: 1px solid var(--line);
-    transition: background 0.18s ease, padding-left 0.18s ease;
-  }
-  .menu-row:last-child{ border-bottom: none; }
-  @media (hover:hover){
-    .menu-row:hover{ background: var(--mist); padding-left: calc(clamp(20px, 3vw, 26px) + 6px); }
-    .menu-row:hover .price{ color: var(--teal-700); }
-  }
-  .menu-row .title{ font-weight: 800; font-size: 0.94rem; margin: 0 0 4px; }
-  .menu-row .desc{ margin: 0; color: var(--ink-soft); font-size: 0.85rem; max-width: 54ch; }
-  .menu-row .price{
-    flex-shrink: 0; font-weight: 800; color: var(--teal-600); font-size: 0.88rem;
-    white-space: nowrap; padding-top: 2px; font-variant-numeric: tabular-nums;
-  }
-  @media (max-width: 640px){ .menu-row{ flex-direction: column; gap: 4px; } .menu-row .price{ padding-top: 0; } }
-
-  .note{
-    display:flex; gap: 12px; align-items:flex-start; background: var(--mist); border: 1px solid var(--line);
-    border-radius: 16px; padding: 16px 20px; font-size: 0.86rem; color: var(--ink-soft); margin: 20px 0 0;
-  }
-  .note svg{ flex-shrink:0; margin-top: 2px; color: var(--teal-600); }
-  .note strong{ color: var(--ink); }
-
-  /* ---------- specs (connectivity hardware detail) ---------- */
-  .specs{
-    display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-    background: var(--line); border: 1px solid var(--line); border-radius: 22px;
-    overflow: hidden; margin-bottom: 20px;
-  }
-  @media (max-width: 860px){ .specs{ grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 480px){ .specs{ grid-template-columns: 1fr; } }
-  .spec{ background: var(--paper); padding: 18px 16px; display:flex; flex-direction:column; gap: 4px; transition: background 0.18s ease; }
-  @media (hover:hover){ .spec:hover{ background: var(--mist); } }
-  .spec .label{ font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
-  .spec .value{ font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-
-  /* ---------- why kuvaka / trust ---------- */
-  .trust{
-    display:grid; grid-template-columns: repeat(3,1fr); gap: 28px;
-    padding: clamp(28px, 4vw, 36px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    margin-bottom: clamp(56px, 8vw, 96px);
-  }
-  @media (max-width: 720px){ .trust{ grid-template-columns: 1fr; } }
-  .trust-item{ display:flex; gap: 14px; align-items: flex-start; }
-  .trust-item .icon{ color: var(--teal-600); flex-shrink: 0; margin-top: 2px; transition: transform 0.25s cubic-bezier(.2,.8,.2,1); }
-  @media (hover:hover){ .trust-item:hover .icon{ transform: scale(1.15) rotate(6deg); } }
-  .trust-item h3{ font-size: 0.92rem; text-transform: none; letter-spacing: 0; margin-bottom: 2px; font-family: inherit; font-weight: 800; }
-  .trust-item p{ margin: 0; color: var(--ink-soft); font-size: 0.88rem; }
-
-  /* ---------- our work (real projects) ---------- */
-  .work-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: clamp(56px,8vw,96px); }
-  @media (max-width: 980px){ .work-grid{ grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px){ .work-grid{ grid-template-columns: 1fr; } }
-  .work-card{
-    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
-    padding: 20px 18px; text-decoration:none; color: var(--ink);
-    display:flex; flex-direction:column; gap: 8px;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-  @media (hover:hover){ .work-card:hover{ border-color: var(--teal-500); transform: translateY(-3px); } }
-  .work-grid.tight{ margin-bottom: 0; }
-  .work-group{ margin: 34px 0 14px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
-  .section-head + .work-group{ margin-top: 0; }
-  .work-card .status{ flex-shrink:0; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); }
-  @media (hover:hover){ .work-card.static:hover{ border-color: var(--line); transform: none; } }
-  .work-card .row{ display:flex; align-items:center; justify-content:space-between; gap: 10px; }
-  .work-card .tag{ font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; color: var(--teal-600); text-transform: uppercase; }
-  .work-card .ext{ color: var(--ink-soft); flex-shrink:0; transition: transform 0.2s ease, color 0.2s ease; }
-  @media (hover:hover){ .work-card:hover .ext{ transform: translate(2px,-2px); color: var(--teal-600); } }
-  .work-card h3{ font-size: 0.98rem; font-family: inherit; font-weight: 800; margin: 0; }
-  .work-card .url{ margin:0; font-size: 0.8rem; color: var(--ink-soft); word-break: break-all; }
-
-  .case-study{
-    background: var(--paper); border: 1px solid var(--line); border-radius: 24px;
-    padding: clamp(26px, 4vw, 36px); margin-top: 24px;
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  }
-  .case-study-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap: 16px; margin-bottom: 6px; }
-  .case-study-head .tag{ font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; color: var(--teal-600); text-transform: uppercase; }
-  .case-study h3{ font-size: 1.3rem; font-family: 'Geist', sans-serif; font-weight: 800; margin: 4px 0 0; }
-  .case-study .visit{ font-size: 0.85rem; font-weight: 700; color: var(--teal-600); text-decoration: none; white-space: nowrap; display:inline-flex; align-items:center; gap: 6px; }
-  @media (hover:hover){ .case-study .visit:hover{ color: var(--teal-700); } }
-  .case-study p.desc{ color: var(--ink-soft); font-size: 0.96rem; line-height: 1.65; max-width: 74ch; margin: 14px 0 22px; }
-  .case-study ul{ list-style:none; margin: 0; padding: 0; display:grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
-  .case-study li{ display:flex; gap: 9px; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.4; }
-  .case-study li svg{ flex-shrink: 0; margin-top: 3px; color: var(--teal-600); }
-  @media (max-width: 640px){ .case-study ul{ grid-template-columns: 1fr; } }
-
-  /* ---------- what we can build (illustrative examples) ---------- */
-  .examples{ display:grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: clamp(56px,8vw,96px); }
-  @media (max-width: 900px){ .examples{ grid-template-columns: 1fr; } }
-  .example-card{ background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; transition: border-color 0.2s ease, transform 0.2s ease; }
-  @media (hover:hover){ .example-card:hover{ border-color: var(--teal-500); transform: translateY(-3px); } }
-  .example-card .tag{ font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; color: var(--teal-600); text-transform: uppercase; }
-  .example-card p{ margin: 10px 0 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
-
-  /* ---------- contact band ---------- */
-  .contact{
-    background: linear-gradient(135deg, var(--deep-1), var(--deep-2)); color: #fff; border-radius: 28px;
-    border: 1px solid rgba(96,165,250,0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    box-shadow: var(--shadow);
-    padding: clamp(32px, 6vw, 56px); display:grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px,5vw,48px);
-    margin-bottom: clamp(48px, 7vw, 72px);
-  }
-  @media (max-width: 780px){ .contact{ grid-template-columns: 1fr; } }
-  .contact h2{ font-size: clamp(1.8rem, 4vw, 2.6rem); color: #fff; }
-  .contact .accent{
-    background: linear-gradient(90deg,#60a5fa 0%,#93c5fd 45%,#bfdbfe 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .contact p{ color: #C7D6EA; max-width: 42ch; }
-  .contact-list{ list-style: none; margin: 24px 0 0; padding: 0; display:flex; flex-direction:column; gap: 14px; }
-  .contact-list li{ display:flex; align-items:center; gap: 12px; font-size: 0.98rem; }
-  .contact-list .icon{
-    width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.12);
-    display:flex; align-items:center; justify-content:center; flex-shrink:0;
-    transition: transform 0.22s cubic-bezier(.2,.8,.2,1), background 0.22s ease;
-  }
-  .contact-list a{
-    text-decoration: none; background-image: linear-gradient(#fff,#fff); background-position: 0 100%;
-    background-repeat: no-repeat; background-size: 0% 1.5px; transition: background-size 0.25s ease;
-  }
-  @media (hover:hover){
-    .contact-list a:hover{ background-size: 100% 1.5px; }
-    .contact-list li:hover .icon{ transform: scale(1.12); background: rgba(255,255,255,0.22); }
-  }
-  .contact-cta{
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); border-radius: 20px;
-    padding: 28px; display:flex; flex-direction:column; justify-content:center; gap: 16px;
-  }
-  .contact-cta .btn-primary{ background: #fff; color: #0b1730; box-shadow: none; justify-content:center; }
-  .contact-cta .delivery{ display:flex; align-items:center; gap: 12px; font-size: 0.85rem; color: #C7D6EA; }
-
-  footer{ text-align:center; padding: 22px 0 40px; font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ink-soft); }
-  footer strong{ color: var(--ink); }
-  footer .copyright{ margin: 14px 0 0; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-soft); opacity: 0.75; }
-  .footer-links{ display:flex; justify-content:center; gap: 18px; margin-top: 10px; }
-  .footer-links a{
-    color: var(--ink-soft); text-decoration: none; transition: color 0.18s ease;
-    background-image: linear-gradient(currentColor, currentColor);
-    background-position: 0 100%; background-repeat: no-repeat; background-size: 0% 1px;
-  }
-  @media (hover:hover){
-    .footer-links a:hover{ color: var(--teal-600); background-size: 100% 1px; transition: color 0.18s ease, background-size 0.25s ease; }
-  }
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; animation:none !important; } .reveal{ opacity:1; transform:none; } }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .glass{ background:rgba(16,30,66,.92); } }
 </style>
 </head>
 <body>
+<div class="glows" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
 
-<div id="bg-canvas-wrap" aria-hidden="true"><canvas id="bg-canvas"></canvas></div>
-
-<header>
-  <div class="wrap header-row">
-    <a class="logo" href="#top">
-      <div class="logo-mark"><img src="logo-icon.png" alt="Kuvaka Tech logo" /></div>
-      <div class="logo-text">
-        <strong>Kuvaka Tech</strong>
-        <span>Pvt Ltd</span>
-      </div>
-    </a>
-    <ul class="nav">
-      <li><a href="#ai">AI &amp; Automation</a></li>
-      <li><a href="#cybersecurity">Cybersecurity</a></li>
-      <li><a href="#software">Software</a></li>
-      <li><a href="#smart">Smart Tech</a></li>
-      <li><a href="#connectivity">Connectivity</a></li>
-      <li><a href="#work">Our Work</a></li>
-    </ul>
-    <div class="header-actions">
+<header class="site-header wrap">
+  <div class="glass bar">
+    <a class="logo" href="#top"><img src="logo-icon.png" alt="" width="38" height="38" /><div><strong>Kuvaka Tech</strong><small>Pvt Ltd</small></div></a>
+    <ul class="nav"><li><a href="#services">Services</a></li><li><a href="#work">Our work</a></li><li><a href="#starter">Pricing</a></li><li><a href="#contact">Contact</a></li></ul>
+    <div class="bar-actions">
       <a class="btn btn-primary btn-sm" href="https://wa.me/12035034159" target="_blank" rel="noopener">Talk to Kuvaka</a>
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+        <svg class="m" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <ul id="mobile-nav" class="mobile-nav">
-      <li><a href="#ai">AI &amp; Automation</a></li>
-      <li><a href="#cybersecurity">Cybersecurity</a></li>
-      <li><a href="#software">Software</a></li>
-      <li><a href="#smart">Smart Tech</a></li>
-      <li><a href="#connectivity">Connectivity</a></li>
-      <li><a href="#work">Our Work</a></li>
-    </ul>
   </div>
+  <ul class="glass mobile-nav" id="mobile-nav"><li><a href="#services">Services</a></li><li><a href="#work">Our work</a></li><li><a href="#starter">Pricing</a></li><li><a href="#contact">Contact</a></li><li><a href="https://wa.me/12035034159" target="_blank" rel="noopener">Talk to Kuvaka on WhatsApp</a></li></ul>
 </header>
 
 <main id="top">
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Kuvaka Tech: Technology Solutions for Africa</p>
-        <h1>
-          <span class="lead">We build technology</span>
-          <span class="accent">that moves Africa forward.</span>
-        </h1>
-        <p class="hero-sub">From connectivity and cybersecurity to AI, software and business automation, Kuvaka Tech helps businesses, schools, homes, farms and NGOs across Zimbabwe run on better technology.</p>
-        <div class="pillar-tags">
-          <span>AI</span><span>Cybersecurity</span><span>Software</span><span>Smart Solutions</span><span>Connectivity</span>
-        </div>
+        <p class="eyebrow">Technology solutions for Africa</p>
+        <h1>We build technology <span class="soft">that moves Africa forward.</span></h1>
+        <p class="lede muted">Websites, apps, AI automation, cybersecurity, smart technology and connectivity for businesses, schools, homes, farms and NGOs.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://wa.me/12035034159" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.9-6.9L20 4l-1.1 3.9A7.96 7.96 0 0 1 20 12z" stroke="currentColor" stroke-width="1.7"/><path d="M9 9.6c.2 2.6 2.6 5 5.2 5.2.9.1 1.1-.6 1.1-1l-.1-1-2-.5-.7.8a5 5 0 0 1-2.4-2.4l.8-.7-.5-2-1-.1c-.4 0-1.1.2-1 1.1" fill="currentColor"/></svg>
-            Talk to Kuvaka
-          </a>
-          <a class="btn btn-ghost" href="#pillars">Explore our divisions</a>
+          <a class="btn btn-primary" href="https://wa.me/12035034159" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.9-6.9L20 4l-1.1 3.9A7.96 7.96 0 0 1 20 12z" stroke="currentColor" stroke-width="1.7"/><path d="M9 9.6c.2 2.6 2.6 5 5.2 5.2.9.1 1.1-.6 1.1-1l-.1-1-2-.5-.7.8a5 5 0 0 1-2.4-2.4l.8-.7-.5-2-1-.1c-.4 0-1.1.2-1 1.1" fill="currentColor"/></svg>Talk to Kuvaka</a>
+          <a class="btn btn-glass" href="#work">See our work</a>
         </div>
       </div>
-
-      <div class="rig" aria-hidden="true">
-        <svg viewBox="0 0 420 360" role="img">
-          <defs>
-            <linearGradient id="hub" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#12233f"/>
-              <stop offset="1" stop-color="#1d3a72"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="210" cy="300" rx="150" ry="18" fill="var(--teal-500)" opacity="0.1"/>
-          <g stroke="var(--teal-500)" stroke-width="1.6" opacity="0.55">
-            <line x1="210" y1="170" x2="90" y2="90"/>
-            <line x1="210" y1="170" x2="330" y2="90"/>
-            <line x1="210" y1="170" x2="80" y2="230"/>
-            <line x1="210" y1="170" x2="340" y2="230"/>
-            <line x1="210" y1="170" x2="210" y2="60"/>
-          </g>
-          <circle cx="210" cy="170" r="44" fill="url(#hub)" stroke="var(--teal-600)" stroke-width="2.5"/>
-          <circle cx="210" cy="170" r="10" fill="var(--teal-600)"/>
-          <g fill="url(#hub)" stroke="var(--teal-500)" stroke-width="2">
-            <circle cx="90" cy="90" r="22"/>
-            <circle cx="330" cy="90" r="22"/>
-            <circle cx="80" cy="230" r="22"/>
-            <circle cx="340" cy="230" r="22"/>
-            <circle cx="210" cy="60" r="18"/>
-          </g>
-          <g fill="var(--teal-600)">
-            <circle cx="90" cy="90" r="4"/>
-            <circle cx="330" cy="90" r="4"/>
-            <circle cx="80" cy="230" r="4"/>
-            <circle cx="340" cy="230" r="4"/>
-            <circle cx="210" cy="60" r="3.4"/>
-          </g>
-          <circle cx="150" cy="300" r="3" fill="var(--gold-500)"/>
-          <circle cx="270" cy="305" r="2.4" fill="var(--gold-500)"/>
-        </svg>
+      <div class="glass stats">
+        <div class="stat"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 13l9 5 9-5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>29 projects built</b><span>Apps, business systems and websites</span></div></div>
+        <div class="stat"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 14l-1.5 7 5-2.5 5 2.5-1.5-7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><b>Award-winning</b><span>Pekugara, Zimbabwe ICT Excellence Awards 2026</span></div></div>
+        <div class="stat"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b>5 divisions, one partner</b><span>From Wi-Fi to custom software</span></div></div>
+        <div class="stat"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.5 2.5 2.5 14.5 0 17M12 3.5c-2.5 2.5-2.5 14.5 0 17" stroke="currentColor" stroke-width="1.4"/></svg></span><div><b>Zimbabwe and the US</b><span>Clients on both sides of the Atlantic</span></div></div>
       </div>
     </div>
   </section>
 
-  <section class="wrap" id="pillars">
-    <div class="pillar-strip">
-      <a class="pillar-link" href="#ai">
-        <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><circle cx="9.5" cy="11" r="1.1" fill="currentColor"/><circle cx="14.5" cy="11" r="1.1" fill="currentColor"/><path d="M9 15h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-        <span class="label">AI &amp; Automation</span>
-      </a>
-      <a class="pillar-link" href="#cybersecurity">
-        <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V5l7-3z" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="label">Cybersecurity</span>
-      </a>
-      <a class="pillar-link" href="#software">
-        <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 9l-2.5 3L8 15M16 9l2.5 3L16 15M13.5 8l-3 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="label">Software</span>
-      </a>
-      <a class="pillar-link" href="#smart">
-        <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="11" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M19 9v6M21.5 10v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        <span class="label">Smart Solutions</span>
-      </a>
-      <a class="pillar-link" href="#connectivity">
-        <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 8.5a15 15 0 0 1 20 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.5 12.5a10 10 0 0 1 13 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 16.3a5 5 0 0 1 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19.3" r="1.4" fill="currentColor"/></svg></span>
-        <span class="label">Connectivity</span>
-      </a>
+  <section class="wrap" id="services">
+    <div class="head reveal">
+      <p class="eyebrow">What we do</p>
+      <h2>Five divisions, one team</h2>
+      <p class="muted">Pick what you need. Prices are a starting point and are confirmed after a short call.</p>
+    </div>
+    <div class="services">
+      <article class="glass service" id="ai">
+        <div class="service-top">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><circle cx="9.5" cy="11" r="1.1" fill="currentColor"/><circle cx="14.5" cy="11" r="1.1" fill="currentColor"/><path d="M9 15h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span class="from">From $100</span>
+        </div>
+        <h3>AI &amp; Automation</h3>
+        <p class="muted">Let software handle the repetitive work: chatbots, assistants, quotes and workflows.</p>
+        <details>
+          <summary>See services &amp; prices <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul class="price-list">
+            <li><div><p class="t">WhatsApp business chatbot</p><p class="d">Answers FAQs, takes orders and routes urgent messages to a human.</p></div><span class="p">From $120 + $20/month</span></li>
+            <li><div><p class="t">AI customer-support assistant</p><p class="d">Trained on your business info to handle common queries 24/7.</p></div><span class="p">From $250</span></li>
+            <li><div><p class="t">Automated quotations &amp; invoicing</p><p class="d">Turn a form or chat message into a ready quote or invoice.</p></div><span class="p">From $150</span></li>
+            <li><div><p class="t">Appointment &amp; booking system</p><p class="d">Online booking with reminders, synced to your calendar.</p></div><span class="p">From $100</span></li>
+            <li><div><p class="t">Document processing automation</p><p class="d">Extract and organize data from forms, receipts or records.</p></div><span class="p">Custom quote</span></li>
+            <li><div><p class="t">Workflow automation</p><p class="d">Connect the tools you already use so information moves itself.</p></div><span class="p">Custom quote</span></li>
+          </ul>
+        </details>
+      </article>
+      <article class="glass service" id="cybersecurity">
+        <div class="service-top">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V5l7-3z" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="from">From $20</span>
+        </div>
+        <h3>Cybersecurity</h3>
+        <p class="muted">Practical protection for homes, businesses and institutions.</p>
+        <details>
+          <summary>See services &amp; prices <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul class="price-list">
+            <li><div><p class="t">Home Basic</p><p class="d">Adult-content and malware blocking, family-safe DNS, protected router admin.</p></div><span class="p">$20 setup</span></li>
+            <li><div><p class="t">Family Plus</p><p class="d">Everything in Home Basic, separate kids and parent profiles, 30 days of follow-up.</p></div><span class="p">$35 setup</span></li>
+            <li><div><p class="t">Business &amp; institutions</p><p class="d">Security assessment, custom blocklists, guest networks, staff training.</p></div><span class="p">From $60</span></li>
+            <li><div><p class="t">Website security checkup</p><p class="d">SSL, login protection and basic malware checks.</p></div><span class="p">From $40</span></li>
+            <li><div><p class="t">Business security assessment</p><p class="d">Network, devices and habits reviewed, with a plain-language report.</p></div><span class="p">From $80</span></li>
+            <li><div><p class="t">Cloud backup setup</p><p class="d">Automatic backups for critical business files and records.</p></div><span class="p">From $30 + monthly</span></li>
+            <li><div><p class="t">Managed Wi-Fi &amp; security care</p><p class="d">Ongoing filter updates, network checks and priority support.</p></div><span class="p">From $15/month</span></li>
+          </ul>
+          <p class="note">No protection is unbeatable. We sell this as risk reduction, not an absolute guarantee.</p>
+        </details>
+      </article>
+      <article class="glass service" id="software">
+        <div class="service-top">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 9l-2.5 3L8 15M16 9l2.5 3L16 15M13.5 8l-3 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="from">From $150</span>
+        </div>
+        <h3>Websites, Apps &amp; Software</h3>
+        <p class="muted">Websites, online stores, mobile apps and business systems built for how local businesses work.</p>
+        <details>
+          <summary>See services &amp; prices <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul class="price-list">
+            <li><div><p class="t">Starter business website</p><p class="d">Up to 5 pages, mobile-friendly, WhatsApp and contact integration.</p></div><span class="p">From $150</span></li>
+            <li><div><p class="t">E-commerce store</p><p class="d">Online shop with product catalogue, cart and payments.</p></div><span class="p">From $350</span></li>
+            <li><div><p class="t">Business management system</p><p class="d">Customers, inventory and invoicing in one dashboard.</p></div><span class="p">From $500</span></li>
+            <li><div><p class="t">Mobile app</p><p class="d">Custom Android and iOS app for your business or service.</p></div><span class="p">Custom quote</span></li>
+            <li><div><p class="t">Custom software</p><p class="d">Systems for workflows off-the-shelf tools can't handle.</p></div><span class="p">Custom quote</span></li>
+            <li><div><p class="t">Website care &amp; maintenance</p><p class="d">Updates, backups, uptime monitoring and small content changes.</p></div><span class="p">From $20/month</span></li>
+          </ul>
+        </details>
+      </article>
+      <article class="glass service" id="smart">
+        <div class="service-top">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="11" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M19 9v6M21.5 10v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="from">From $100</span>
+        </div>
+        <h3>Smart Technology</h3>
+        <p class="muted">CCTV, access control, smart homes, solar internet and fleet tracking.</p>
+        <details>
+          <summary>See services &amp; prices <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul class="price-list">
+            <li><div><p class="t">CCTV installation</p><p class="d">IP cameras, NVR/DVR setup and remote viewing.</p></div><span class="p">From $120</span></li>
+            <li><div><p class="t">Smart access control</p><p class="d">Keypad, card or app entry for gates, offices and stores.</p></div><span class="p">From $150</span></li>
+            <li><div><p class="t">Smart home setup</p><p class="d">Smart lighting, plugs and voice control across your home.</p></div><span class="p">From $100</span></li>
+            <li><div><p class="t">Solar-powered internet</p><p class="d">Router and network setups that stay online through load-shedding.</p></div><span class="p">From $200</span></li>
+            <li><div><p class="t">GPS &amp; fleet tracking</p><p class="d">Vehicle and equipment tracking for farms and deliveries.</p></div><span class="p">Quote on request</span></li>
+          </ul>
+        </details>
+      </article>
+      <article class="glass service" id="connectivity">
+        <div class="service-top">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.5 12.5a10 10 0 0 1 13 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 16.3a5 5 0 0 1 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19.3" r="1.4" fill="currentColor"/></svg></span>
+          <span class="from">From $15</span>
+        </div>
+        <h3>Connectivity</h3>
+        <p class="muted">Wi-Fi and networks that just work, installed and supported.</p>
+        <details>
+          <summary>See services &amp; prices <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul class="price-list">
+            <li><div><p class="t">Network installation</p><p class="d">Router, dish and access-point mounts, priced by difficulty.</p></div><span class="p">$30&ndash;60</span></li>
+            <li><div><p class="t">Wi-Fi extension</p><p class="d">Whole-home and office coverage, mesh and dead-zone fixes.</p></div><span class="p">$30&ndash;100</span></li>
+            <li><div><p class="t">Backup power</p><p class="d">UPS and solar-ready setups to stay online through outages.</p></div><span class="p">From $80</span></li>
+            <li><div><p class="t">Hotspot setup</p><p class="d">Shared Wi-Fi for guests and tenants, with vouchers and limits.</p></div><span class="p">From $40</span></li>
+            <li><div><p class="t">Relocation &amp; reinstallation</p><p class="d">Moving? We move and re-align your equipment.</p></div><span class="p">$25&ndash;45</span></li>
+            <li><div><p class="t">Ethernet &amp; network cabling</p><p class="d">Wired runs to TVs, PCs, offices and CCTV points.</p></div><span class="p">From $15/point</span></li>
+            <li><div><p class="t">Business networking</p><p class="d">Offices, access points, POS and printers on one network.</p></div><span class="p">Quote on request</span></li>
+            <li><div><p class="t">Troubleshooting &amp; service calls</p><p class="d">Slow Wi-Fi, drop-outs, cabling or poor equipment placement.</p></div><span class="p">$15 call-out</span></li>
+            <li><div><p class="t">Managed internet support</p><p class="d">Ongoing support for businesses, schools, farms and lodges.</p></div><span class="p">From $25/month</span></li>
+          </ul>
+          <p class="note">Equipment and internet service plans are separate. Your connection still needs an active plan from your provider; we help you pick the right one.</p>
+        </details>
+      </article>
     </div>
   </section>
 
   <section class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Who we build for</p>
-      <h2>Solutions for businesses, schools, homes, farms and NGOs</h2>
-      <p class="lede">Every client is different, but the technology problems repeat. We tailor the same five divisions to whoever is asking.</p>
+    <div class="head reveal">
+      <p class="eyebrow">Who we work with</p>
+      <h2>Built for businesses, schools, homes, farms and NGOs</h2>
     </div>
-    <div class="segments">
-      <div class="segment-card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 21V9l8-5 8 5v12" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.7"/></svg></div>
-        <h3>Businesses</h3>
-        <p>Websites, networks, security and automation, so you stop running everything through WhatsApp and Excel.</p>
-      </div>
-      <div class="segment-card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M22 10L12 4 2 10l10 6 10-6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 12.5V18c2 1.3 10 1.3 12 0v-5.5" stroke="currentColor" stroke-width="1.7"/></svg></div>
-        <h3>Schools</h3>
-        <p>Reliable connectivity, safe internet for students, and simple systems for admin and records.</p>
-      </div>
-      <div class="segment-card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 11.5L12 4l8 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v10h12V10" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
-        <h3>Homes</h3>
-        <p>Fast home internet, smart security, parental controls and a team that answers the phone.</p>
-      </div>
-      <div class="segment-card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 20c3-8 6-11 9-11s6 3 9 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.7"/></svg></div>
-        <h3>Farms</h3>
-        <p>Off-grid connectivity, solar-powered internet, GPS/fleet tracking and remote monitoring.</p>
-      </div>
-      <div class="segment-card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5c1.7.4 3 2 3 3.9 0 1.9-1.3 3.5-3 3.9M19 14.3c1.8.6 3 2.3 3 4.2v1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-        <h3>NGOs</h3>
-        <p>Dependable connectivity, secure data handling and lean digital tools for lean teams.</p>
-      </div>
+    <div class="glass segs reveal">
+      <div class="seg"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.7"/></svg></span><h3>Businesses</h3><p>Websites, networks, security and automation.</p></div>
+      <div class="seg"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 10L12 4 2 10l10 6 10-6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 12.5V18c2 1.3 10 1.3 12 0v-5.5" stroke="currentColor" stroke-width="1.7"/></svg></span><h3>Schools</h3><p>Connectivity, safe student internet and admin systems.</p></div>
+      <div class="seg"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v10h12V10" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><h3>Homes</h3><p>Fast internet, smart security and parental controls.</p></div>
+      <div class="seg"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20c3-8 6-11 9-11s6 3 9 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.7"/></svg></span><h3>Farms</h3><p>Off-grid internet, tracking and remote monitoring.</p></div>
+      <div class="seg"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5c1.7.4 3 2 3 3.9 0 1.9-1.3 3.5-3 3.9M19 14.3c1.8.6 3 2.3 3 4.2v1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><h3>NGOs</h3><p>Dependable connectivity and lean digital tools.</p></div>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="starter">
+  <section class="wrap" id="starter">
+    <div class="glass starter reveal">
       <div>
-        <p class="eyebrow">New: Kuvaka Business Starter</p>
+        <p class="eyebrow">Kuvaka Business Starter</p>
         <h2>One monthly plan. Your whole digital foundation.</h2>
-        <p class="lede">A single setup fee plus a simple monthly subscription gets a small business online, protected and supported, with no need to piece together five different suppliers.</p>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Professional website</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Domain &amp; business email</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>WhatsApp business integration</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Basic cybersecurity setup</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cloud backup</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ongoing technical support</li>
-        </ul>
+        <p class="muted">A single setup fee plus a simple monthly subscription gets a small business online, protected and supported.</p>
+        <ul class="ticks"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Professional website</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Domain &amp; business email</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>WhatsApp business integration</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Basic cybersecurity setup</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cloud backup</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ongoing technical support</li></ul>
       </div>
-      <div class="starter-card">
-        <p class="plan-price"><span class="num">$250</span><span class="per">setup</span></p>
-        <p class="setup">+ $40/month ongoing. Indicative pricing, confirmed after a short call.</p>
+      <div class="price-card">
+        <div><span class="num">$250</span><span class="per">setup</span></div>
+        <p>+ $40/month ongoing. Indicative pricing, confirmed after a short call.</p>
         <a class="btn btn-primary" href="https://wa.me/12035034159" target="_blank" rel="noopener">Ask about Business Starter</a>
       </div>
     </div>
   </section>
 
-  <!-- ================= AI & AUTOMATION ================= -->
-  <section class="wrap division" id="ai">
-    <div class="section-head">
-      <p class="division-num">Division 01</p>
-      <p class="eyebrow">AI &amp; Business Automation</p>
-      <h2>Let software handle the repetitive work</h2>
-      <p class="lede">WhatsApp chatbots, AI customer-support assistants, automated quotations, appointment systems, document processing and workflow automation.</p>
-    </div>
-    <div class="menu">
-      <div class="menu-row"><div><p class="title">WhatsApp business chatbot</p><p class="desc">Answers FAQs, takes orders and routes urgent messages to a human.</p></div><div class="price">From $120 + $20/month</div></div>
-      <div class="menu-row"><div><p class="title">AI customer-support assistant</p><p class="desc">Trained on your business info to handle common queries 24/7.</p></div><div class="price">From $250</div></div>
-      <div class="menu-row"><div><p class="title">Automated quotations &amp; invoicing</p><p class="desc">Turn a form or chat message into a ready quote or invoice.</p></div><div class="price">From $150</div></div>
-      <div class="menu-row"><div><p class="title">Appointment &amp; booking system</p><p class="desc">Online booking with reminders, synced to your calendar.</p></div><div class="price">From $100</div></div>
-      <div class="menu-row"><div><p class="title">Document processing automation</p><p class="desc">Extract and organize data from forms, receipts or records.</p></div><div class="price">Custom quote</div></div>
-      <div class="menu-row"><div><p class="title">Workflow automation</p><p class="desc">Connect the tools you already use so information moves itself.</p></div><div class="price">Custom quote</div></div>
-    </div>
-  </section>
-
-  <!-- ================= CYBERSECURITY ================= -->
-  <section class="wrap division" id="cybersecurity">
-    <div class="section-head">
-      <p class="division-num">Division 02</p>
-      <p class="eyebrow">Cybersecurity</p>
-      <h2>Practical protection, not just a firewall sticker</h2>
-      <p class="lede">Website security, business security assessments, Wi-Fi security, content filtering, employee internet policies, backups and basic cybersecurity training.</p>
-    </div>
-
-    <div class="plans">
-      <div class="plan">
-        <p class="plan-name">Home Basic</p>
-        <p class="plan-for">One router, one household network</p>
-        <div class="plan-price"><span class="num">$20</span><span class="per">setup</span></div>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Adult-content &amp; malware blocking</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Family-safe DNS setup</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Password-protected admin access</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://wa.me/12035034159" target="_blank" rel="noopener">Get Home Basic</a>
-      </div>
-      <div class="plan featured">
-        <span class="flag">Most popular</span>
-        <p class="plan-name">Family Plus</p>
-        <p class="plan-for">Multiple devices, kids &amp; parents</p>
-        <div class="plan-price"><span class="num">$35</span><span class="per">setup</span></div>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Home Basic</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Separate profiles for kids vs. parents</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30 days of free follow-up support</li>
-        </ul>
-        <a class="btn btn-primary" href="https://wa.me/12035034159" target="_blank" rel="noopener">Get Family Plus</a>
-      </div>
-      <div class="plan">
-        <p class="plan-name">Business &amp; Institutions</p>
-        <p class="plan-for">Schools, churches, lodges, offices</p>
-        <div class="plan-price"><span class="num">From $60</span></div>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Security assessment &amp; hardening</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom blocklists &amp; guest networks</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Staff training &amp; internet policy</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://wa.me/12035034159" target="_blank" rel="noopener">Request a quote</a>
-      </div>
-    </div>
-
-    <div class="menu">
-      <div class="menu-row"><div><p class="title">Website security checkup</p><p class="desc">Scan and harden your site: SSL, login protection, basic malware checks.</p></div><div class="price">From $40</div></div>
-      <div class="menu-row"><div><p class="title">Business security assessment</p><p class="desc">Review of network, devices and habits with a plain-language report.</p></div><div class="price">From $80</div></div>
-      <div class="menu-row"><div><p class="title">Cloud backup setup</p><p class="desc">Automatic backups for critical business files and records.</p></div><div class="price">From $30 + monthly</div></div>
-      <div class="menu-row"><div><p class="title">Managed Wi-Fi &amp; security care</p><p class="desc">Ongoing filter updates, network checks and priority support.</p></div><div class="price">From $15/month</div></div>
-    </div>
-    <div class="note">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 16.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.6 3.9L2.9 17.5a1.6 1.6 0 0 0 1.4 2.4h15.4a1.6 1.6 0 0 0 1.4-2.4L13.4 3.9a1.6 1.6 0 0 0-2.8 0z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-      <span><strong>No protection is unbeatable.</strong> We configure and maintain strong filtering and security practices, but we sell this as risk reduction, not an absolute guarantee.</span>
-    </div>
-  </section>
-
-  <!-- ================= SOFTWARE ================= -->
-  <section class="wrap division" id="software">
-    <div class="section-head">
-      <p class="division-num">Division 03</p>
-      <p class="eyebrow">Web, Apps &amp; Software</p>
-      <h2>Get your business off WhatsApp and Excel</h2>
-      <p class="lede">Professional websites, e-commerce stores, mobile apps and business management systems, built for how Zimbabwean businesses actually operate.</p>
-    </div>
-    <div class="menu">
-      <div class="menu-row"><div><p class="title">Starter business website</p><p class="desc">Up to 5 pages, mobile-friendly, WhatsApp/contact integration.</p></div><div class="price">From $150</div></div>
-      <div class="menu-row"><div><p class="title">E-commerce store</p><p class="desc">Online shop with product catalogue, cart and payment integration.</p></div><div class="price">From $350</div></div>
-      <div class="menu-row"><div><p class="title">Business management system</p><p class="desc">Customer database, inventory and invoicing in one dashboard.</p></div><div class="price">From $500</div></div>
-      <div class="menu-row"><div><p class="title">Mobile app</p><p class="desc">Custom Android/iOS app for your business or service.</p></div><div class="price">Custom quote</div></div>
-      <div class="menu-row"><div><p class="title">Custom software</p><p class="desc">Bespoke systems for workflows off-the-shelf tools can't handle.</p></div><div class="price">Custom quote</div></div>
-      <div class="menu-row"><div><p class="title">Website care &amp; maintenance</p><p class="desc">Updates, backups, uptime monitoring and small content changes.</p></div><div class="price">From $20/month</div></div>
-    </div>
-  </section>
-
-  <!-- ================= SMART TECHNOLOGY ================= -->
-  <section class="wrap division" id="smart">
-    <div class="section-head">
-      <p class="division-num">Division 04</p>
-      <p class="eyebrow">Smart Technology</p>
-      <h2>Connected devices for property and business</h2>
-      <p class="lede">CCTV, smart access control, smart-home systems, solar-powered internet setups, GPS/fleet technology and other connected devices.</p>
-    </div>
-    <div class="menu">
-      <div class="menu-row"><div><p class="title">CCTV installation</p><p class="desc">IP cameras, NVR/DVR setup and remote-viewing configuration.</p></div><div class="price">From $120</div></div>
-      <div class="menu-row"><div><p class="title">Smart access control</p><p class="desc">Keypad, card or app-based entry for gates, offices and stores.</p></div><div class="price">From $150</div></div>
-      <div class="menu-row"><div><p class="title">Smart home setup</p><p class="desc">Smart lighting, plugs and voice control across your home.</p></div><div class="price">From $100</div></div>
-      <div class="menu-row"><div><p class="title">Solar-powered internet</p><p class="desc">Router and network setups that stay online through load-shedding.</p></div><div class="price">From $200</div></div>
-      <div class="menu-row"><div><p class="title">GPS &amp; fleet tracking</p><p class="desc">Vehicle or equipment tracking for farms and delivery businesses.</p></div><div class="price">Quote on request</div></div>
-    </div>
-  </section>
-
-  <!-- ================= CONNECTIVITY ================= -->
-  <section class="wrap division" id="connectivity">
-    <div class="section-head">
-      <p class="division-num">Division 05</p>
-      <p class="eyebrow">Connectivity</p>
-      <h2>Wi-Fi and networks that just work</h2>
-      <p class="lede">Professional installation and everything after: mesh networks, office networking, hotspots, troubleshooting and managed internet.</p>
-    </div>
-
-    <div class="plans cols-4">
-      <div class="plan">
-        <p class="plan-name">Network Installation</p>
-        <p class="plan-for">Router, dish &amp; access-point mounts</p>
-        <div class="plan-price"><span class="num">$30–60</span></div>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Priced by mount difficulty</li></ul>
-        <a class="btn btn-ghost" href="https://wa.me/12035034159" target="_blank" rel="noopener">Book install</a>
-      </div>
-      <div class="plan">
-        <p class="plan-name">Wi-Fi Extension</p>
-        <p class="plan-for">Whole-home &amp; office coverage</p>
-        <div class="plan-price"><span class="num">$30–100</span></div>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mesh &amp; dead-zone fixes</li></ul>
-        <a class="btn btn-ghost" href="https://wa.me/12035034159" target="_blank" rel="noopener">Fix my Wi-Fi</a>
-      </div>
-      <div class="plan">
-        <p class="plan-name">Backup Power</p>
-        <p class="plan-for">Stay online through outages</p>
-        <div class="plan-price"><span class="num">From $80</span></div>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>UPS &amp; solar-ready setups</li></ul>
-        <a class="btn btn-ghost" href="https://wa.me/12035034159" target="_blank" rel="noopener">Get a quote</a>
-      </div>
-      <div class="plan">
-        <p class="plan-name">Hotspot Setup</p>
-        <p class="plan-for">Shared Wi-Fi for guests &amp; tenants</p>
-        <div class="plan-price"><span class="num">From $40</span></div>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vouchers, limits &amp; guest portals</li></ul>
-        <a class="btn btn-ghost" href="https://wa.me/12035034159" target="_blank" rel="noopener">Get a quote</a>
-      </div>
-    </div>
-
-    <div class="menu">
-      <div class="menu-row"><div><p class="title">Relocation &amp; reinstallation</p><p class="desc">Moving house or office? We move and re-align your equipment.</p></div><div class="price">$25–45</div></div>
-      <div class="menu-row"><div><p class="title">Ethernet &amp; network cabling</p><p class="desc">Wired runs to TVs, PCs, offices and CCTV/NVR points.</p></div><div class="price">From $15/point</div></div>
-      <div class="menu-row"><div><p class="title">Business networking</p><p class="desc">Connect offices, access points, POS and printers on one network.</p></div><div class="price">Quote on request</div></div>
-      <div class="menu-row"><div><p class="title">Troubleshooting &amp; service calls</p><p class="desc">Slow Wi-Fi, drop-outs, damaged cabling or poor equipment placement.</p></div><div class="price">$15 call-out</div></div>
-      <div class="menu-row"><div><p class="title">Managed internet support plans</p><p class="desc">Ongoing network support for businesses, schools, farms and lodges.</p></div><div class="price">From $25/month</div></div>
-    </div>
-    <div class="note">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 16.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.6 3.9L2.9 17.5a1.6 1.6 0 0 0 1.4 2.4h15.4a1.6 1.6 0 0 0 1.4-2.4L13.4 3.9a1.6 1.6 0 0 0-2.8 0z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-      <span><strong>Equipment and internet service plans are separate.</strong> Your connection still needs an active plan from your provider for your area. We help confirm the right one before we install.</span>
-    </div>
-  </section>
-
   <section class="wrap" id="work">
-    <div class="section-head">
+    <div class="head reveal">
       <p class="eyebrow">Our work</p>
       <h2>Projects &amp; platforms we've built</h2>
-      <p class="lede">Applications, business systems and websites built and maintained by Kuvaka Tech, plus what we're building next.</p>
+      <p class="muted">Applications, business systems and websites built and maintained by Kuvaka Tech, plus what we're building next.</p>
     </div>
-    <p class="work-group">Apps &amp; platforms</p>
-    <div class="work-grid tight">
-      <a class="work-card" href="https://www.pekugara.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Rental Marketplace App</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+    <div class="feats">
+      <article class="glass feat">
+        <span class="tag">Rental marketplace app</span>
         <h3>Pekugara</h3>
-        <p class="url">pekugara.com</p>
-      </a>
-      <a class="work-card" href="https://applyandrise.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Jobs &amp; Scholarships Platform</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>ApplyAndRise</h3>
-        <p class="url">applyandrise.com</p>
-      </a>
-      <a class="work-card" href="https://onpointmetamedia.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Radio, Podcasts &amp; News</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>On Point Meta Media</h3>
-        <p class="url">onpointmetamedia.com</p>
-      </a>
-      <a class="work-card" href="https://head2head-zeta.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Betting Platform</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Head2Head</h3>
-        <p class="url">head2head-zeta.vercel.app</p>
-      </a>
-      <a class="work-card" href="https://campus-circle-snowy.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Student App</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Campus Circle</h3>
-        <p class="url">campus-circle-snowy.vercel.app</p>
-      </a>
-      <a class="work-card" href="https://global-social-affair.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Dating Platform</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Global Social Affair</h3>
-        <p class="url">global-social-affair.vercel.app</p>
-      </a>
-      <a class="work-card" href="https://whatsapp-transfer-bot.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">WhatsApp Fintech Bot</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>WhatsApp Transfer Bot</h3>
-        <p class="url">whatsapp-transfer-bot.vercel.app</p>
-      </a>
-      <a class="work-card" href="https://thefrontlinezw.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">News Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>The Frontline</h3>
-        <p class="url">thefrontlinezw.com</p>
-      </a>
-    </div>
-    <p class="work-group">Business systems</p>
-    <div class="work-grid tight">
-      <a class="work-card" href="https://gatagadgets.store" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Retail Management Platform</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+        <p class="award"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 14l-1.5 7 5-2.5 5 2.5-1.5-7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>1st Runner Up, Upcoming Mobile App, Zimbabwe ICT Excellence Awards 2026</p>
+        <p class="muted">Zimbabwe's rental app connecting renters with verified landlords, on iOS and Android, used by more than a thousand people.</p>
+        <ul class="ticks"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified listings, map search and an AI housing assistant</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In-app messaging, calling and reviews</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day pass paid by EcoCash, lower price for students</li></ul>
+        <a class="link" href="https://www.pekugara.com" target="_blank" rel="noopener">Visit pekugara.com <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="glass feat">
+        <span class="tag">Retail management platform</span>
         <h3>Gata Gadgets</h3>
-        <p class="url">gatagadgets.store</p>
-      </a>
-      <a class="work-card" href="https://supasave-grill.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Restaurant Website &amp; POS</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Supasave Grill</h3>
-        <p class="url">supasave-grill.vercel.app</p>
-      </a>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">Hosting Billing System</span>
-          <span class="status">Private</span>
-        </div>
-        <h3>Kuvaka Admin</h3>
-        <p class="url">Client portal &amp; billing</p>
-      </div>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">Car Trading App</span>
-          <span class="status">Private</span>
-        </div>
-        <h3>Beta Motors</h3>
-        <p class="url">Leads, stock &amp; profit</p>
-      </div>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">AI Threat Detection</span>
-          <span class="status">Research</span>
-        </div>
-        <h3>AURA</h3>
-        <p class="url">User risk analytics</p>
-      </div>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">Trading Bot</span>
-          <span class="status">Private</span>
-        </div>
-        <h3>Mukoko Trading Bot</h3>
-        <p class="url">MetaTrader 5 automation</p>
-      </div>
-    </div>
-    <p class="work-group">Websites</p>
-    <div class="work-grid tight">
-      <a class="work-card" href="https://globalwebsitesolutions.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Global Website Solutions</h3>
-        <p class="url">globalwebsitesolutions.com</p>
-      </a>
-      <a class="work-card" href="https://wellstardrilling.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Wellstar Drilling</h3>
-        <p class="url">wellstardrilling.com</p>
-      </a>
-      <a class="work-card" href="https://absoluteeneergy.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Absolute Energy</h3>
-        <p class="url">absoluteeneergy.com</p>
-      </a>
-      <a class="work-card" href="https://daystareneergy.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Daystar Energy</h3>
-        <p class="url">daystareneergy.com</p>
-      </a>
-      <a class="work-card" href="https://moneysaverappliances.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">E-commerce Storefront</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+        
+        <p class="muted">One system for an electronics store: sales, stock, staff and reports, live from any device.</p>
+        <ul class="ticks"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Receipts with split payments, including EcoCash</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Real-time inventory with low-stock alerts</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Staff clock-in, commission and profit reports</li></ul>
+        <a class="link" href="https://gatagadgets.store" target="_blank" rel="noopener">Visit gatagadgets.store <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="glass feat">
+        <span class="tag">E-commerce storefront</span>
         <h3>Money Saver Appliances</h3>
-        <p class="url">moneysaverappliances.com</p>
-      </a>
-      <a class="work-card" href="https://prayermovementinternational.org" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Prayer Movement International</h3>
-        <p class="url">prayermovementinternational.org</p>
-      </a>
-      <a class="work-card" href="https://bethel-international-ministries.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Church Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Bethel International Ministries</h3>
-        <p class="url">bethel-international-ministries.vercel.app</p>
-      </a>
-      <a class="work-card" href="https://highmountcollege.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">School Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>High Mount College</h3>
-        <p class="url">highmountcollege.com</p>
-      </a>
-      <a class="work-card" href="https://www.creativecollectivecoo.com" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Agency Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Creative Collective Co.</h3>
-        <p class="url">creativecollectivecoo.com</p>
-      </a>
-      <a class="work-card" href="https://hatchgrow-poultry.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>HatchGrow Poultry</h3>
-        <p class="url">hatchgrow-poultry.vercel.app</p>
-      </a>
-      <a class="work-card" href="https://halo-mirrors.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Halo Mirrors</h3>
-        <p class="url">halo-mirrors.vercel.app</p>
-      </a>
-      <a class="work-card" href="https://beth-poetry.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Poetry Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Beth Poetry</h3>
-        <p class="url">beth-poetry.vercel.app</p>
-      </a>
+        
+        <p class="muted">Online store for a family-owned appliance shop in Florida, with a real Shopify-backed cart.</p>
+        <ul class="ticks"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Product catalogue with search and filters</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Live cart and checkout</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same-day delivery and repair booking</li></ul>
+        <a class="link" href="https://moneysaverappliances.com" target="_blank" rel="noopener">Visit moneysaverappliances.com <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
     </div>
-    <p class="work-group">Event &amp; invitation sites</p>
-    <div class="work-grid tight">
-      <a class="work-card" href="https://mercy-tinashe.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Wedding Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Mercy &amp; Tinashe Wedding</h3>
-        <p class="url">mercy-tinashe.vercel.app</p>
-      </a>
-      <a class="work-card" href="https://anotida-andrea.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Event Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Anotida &amp; Andrea Lobolo</h3>
-        <p class="url">anotida-andrea.vercel.app</p>
-      </a>
-      <a class="work-card" href="https://codewithjoe-wedding.vercel.app" target="_blank" rel="noopener">
-        <div class="row">
-          <span class="tag">Invitation Website</span>
-          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Wedding Invitation Demo</h3>
-        <p class="url">codewithjoe-wedding.vercel.app</p>
-      </a>
-    </div>
-    <p class="work-group">Coming soon</p>
-    <div class="work-grid">
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">Model Agency Website</span>
-        </div>
-        <h3>OP Modeling Agency</h3>
-        <p class="url">Gweru</p>
-      </div>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">Council Portal</span>
-        </div>
-        <h3>Chiredzi Connect</h3>
-        <p class="url">Chiredzi Town Council</p>
-      </div>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">School Management System</span>
-        </div>
-        <h3>Melbourne Academy SMS</h3>
-        <p class="url">Chiredzi</p>
-      </div>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">Football Club Website</span>
-        </div>
-        <h3>Johannes Academy</h3>
-        <p class="url">Player registration</p>
-      </div>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">Printing &amp; Branding Website</span>
-        </div>
-        <h3>Flux Slym</h3>
-        <p class="url">Harare</p>
-      </div>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">WhatsApp Fintech Bot</span>
-        </div>
-        <h3>WhatsApp Remit Bot</h3>
-        <p class="url">PayPal &amp; EcoCash quotes</p>
-      </div>
-      <div class="work-card static">
-        <div class="row">
-          <span class="tag">Billing System</span>
-        </div>
-        <h3>CodewithJoe Admin</h3>
-        <p class="url">Automatic card payments</p>
-      </div>
-    </div>
-
-    <div class="case-study">
-      <div class="case-study-head">
-        <div>
-          <span class="tag">Featured project</span>
+    <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All<span class="count">36</span></button><button type="button" data-f="apps" aria-pressed="false">Apps &amp; platforms<span class="count">8</span></button><button type="button" data-f="systems" aria-pressed="false">Business systems<span class="count">6</span></button><button type="button" data-f="web" aria-pressed="false">Websites<span class="count">12</span></button><button type="button" data-f="events" aria-pressed="false">Events<span class="count">3</span></button><button type="button" data-f="soon" aria-pressed="false">Coming soon<span class="count">7</span></button></div>
+    <div class="projects" id="projects">
+        <a class="glass proj" data-g="apps" href="https://www.pekugara.com" target="_blank" rel="noopener">
+          <span class="tag">Rental marketplace app</span>
           <h3>Pekugara</h3>
-        </div>
-        <a class="visit" href="https://pekugara.com" target="_blank" rel="noopener">
-          Visit pekugara.com
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sub">pekugara.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
-      </div>
-      <p class="desc">PEKUGARA is Zimbabwe's rental marketplace app, connecting renters with verified landlords across the country, from university towns to the cities. It covers the full rental journey in one app: verified listings with upfront safety details, a map of places near you, an AI assistant that recommends housing, in-app messaging and calling, reviews of properties and landlords, and a 30-day pass paid by EcoCash through Pesepay, with a lower price for students. Built natively for iOS and Android, it is used by more than a thousand renters and landlords, and won 1st Runner Up for Upcoming Mobile App (Local Development) at the 2026 Zimbabwe ICT Excellence Awards.</p>
-      <ul>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified landlord listings with safety details (gated, fenced, security guard, CCTV)</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-powered housing assistant and search</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In-app messaging and calling between renters and landlords</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day pass paid by EcoCash via Pesepay, lower price for students</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Landlord dashboard: tenants, capacity, booking requests</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Native iOS and Android apps with biometric login</li>
-      </ul>
-    </div>
-
-    <div class="case-study">
-      <div class="case-study-head">
-        <div>
-          <span class="tag">Featured project</span>
+        <a class="glass proj" data-g="apps" href="https://applyandrise.com" target="_blank" rel="noopener">
+          <span class="tag">Jobs &amp; scholarships</span>
+          <h3>ApplyAndRise</h3>
+          <span class="sub">applyandrise.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="apps" href="https://onpointmetamedia.com" target="_blank" rel="noopener">
+          <span class="tag">Radio, podcasts &amp; news</span>
+          <h3>On Point Meta Media</h3>
+          <span class="sub">onpointmetamedia.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="apps" href="https://head2head-zeta.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Betting platform</span>
+          <h3>Head2Head</h3>
+          <span class="sub">head2head-zeta.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="apps" href="https://campus-circle-snowy.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Student app</span>
+          <h3>Campus Circle</h3>
+          <span class="sub">campus-circle-snowy.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="apps" href="https://global-social-affair.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Dating platform</span>
+          <h3>Global Social Affair</h3>
+          <span class="sub">global-social-affair.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="apps" href="https://whatsapp-transfer-bot.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">WhatsApp fintech bot</span>
+          <h3>WhatsApp Transfer Bot</h3>
+          <span class="sub">whatsapp-transfer-bot.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="apps" href="https://thefrontlinezw.com" target="_blank" rel="noopener">
+          <span class="tag">News website</span>
+          <h3>The Frontline</h3>
+          <span class="sub">thefrontlinezw.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="systems" href="https://gatagadgets.store" target="_blank" rel="noopener">
+          <span class="tag">Retail management</span>
           <h3>Gata Gadgets</h3>
-        </div>
-        <a class="visit" href="https://gatagadgets.store" target="_blank" rel="noopener">
-          Visit gatagadgets.store
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sub">gatagadgets.store</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
-      </div>
-      <p class="desc">GATA GADGETS is a custom retail management platform built for a Zimbabwe-based electronics store, covering the full day-to-day operation in one system: receipts with split payments across cash, bank transfer, Ecocash, and courier credit; real-time inventory with low-stock alerts; a customer loyalty program; staff clock-in, commission, and leave tracking; and downloadable PDF quotations and invoices. Installable as a progressive web app and hosted on a lightweight cloud server, it gives the business owner live sales, profit, and cash-flow visibility from any device.</p>
-      <ul>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Point-of-sale receipts with split/multiple payment methods</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Real-time inventory with low-stock alerts</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Customer loyalty program</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Staff management: clock-in, commission, leave, attendance</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Daily/weekly/monthly profit &amp; loss reporting</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloadable PDF quotations and invoices</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Installable as a mobile/desktop app (PWA)</li>
-      </ul>
-    </div>
-
-    <div class="case-study">
-      <div class="case-study-head">
-        <div>
-          <span class="tag">Featured project</span>
+        <a class="glass proj" data-g="systems" href="https://supasave-grill.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Restaurant website &amp; POS</span>
+          <h3>Supasave Grill</h3>
+          <span class="sub">supasave-grill.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <div class="glass proj static" data-g="systems">
+          <span class="tag">Hosting billing</span>
+          <h3>Kuvaka Admin</h3>
+          <span class="sub">Client portal and billing</span>
+          <span class="pill">Private</span>
+        </div>
+        <div class="glass proj static" data-g="systems">
+          <span class="tag">Car trading app</span>
+          <h3>Beta Motors</h3>
+          <span class="sub">Leads, stock and profit</span>
+          <span class="pill">Private</span>
+        </div>
+        <div class="glass proj static" data-g="systems">
+          <span class="tag">AI threat detection</span>
+          <h3>AURA</h3>
+          <span class="sub">User risk analytics</span>
+          <span class="pill">Research</span>
+        </div>
+        <div class="glass proj static" data-g="systems">
+          <span class="tag">Trading bot</span>
+          <h3>Mukoko Trading Bot</h3>
+          <span class="sub">MetaTrader 5 automation</span>
+          <span class="pill">Private</span>
+        </div>
+        <a class="glass proj" data-g="web" href="https://globalwebsitesolutions.com" target="_blank" rel="noopener">
+          <span class="tag">Company website</span>
+          <h3>Global Website Solutions</h3>
+          <span class="sub">globalwebsitesolutions.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://wellstardrilling.com" target="_blank" rel="noopener">
+          <span class="tag">Company website</span>
+          <h3>Wellstar Drilling</h3>
+          <span class="sub">wellstardrilling.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://absoluteeneergy.com" target="_blank" rel="noopener">
+          <span class="tag">Company website</span>
+          <h3>Absolute Energy</h3>
+          <span class="sub">absoluteeneergy.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://daystareneergy.com" target="_blank" rel="noopener">
+          <span class="tag">Company website</span>
+          <h3>Daystar Energy</h3>
+          <span class="sub">daystareneergy.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://moneysaverappliances.com" target="_blank" rel="noopener">
+          <span class="tag">E-commerce store</span>
           <h3>Money Saver Appliances</h3>
-        </div>
-        <a class="visit" href="https://moneysaverappliances.com" target="_blank" rel="noopener">
-          Visit moneysaverappliances.com
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sub">moneysaverappliances.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
-      </div>
-      <p class="desc">Money Saver Appliances is a full-stack e-commerce storefront built for a family-owned appliance shop in Chattahoochee, FL. It replaces a big-box shopping experience with a fast, local-first site where customers can browse refrigerators, ranges, washers, and dryers, then check out through a real Shopify-backed cart. Built with Next.js and Tailwind, it pairs a modern storefront with practical local-business features like same-day delivery and mobile repair booking, so a small store can compete with national chains online.</p>
-      <ul>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full product catalog with search and category filtering</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Live cart and checkout wired to Shopify's Cart API</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Product detail pages with image galleries</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Local same-day delivery and mobile repair service info built in</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Legal and policy pages (returns, warranty, shipping, privacy) for a compliant storefront</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Responsive design with motion-based animations throughout</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="wrap" style="padding-top: clamp(40px, 6vw, 64px);">
-    <div class="section-head">
-      <p class="eyebrow">What we can build for you</p>
-      <h2>Illustrative examples, not fixed packages</h2>
-      <p class="lede">Every client's starting point is different. Here's the kind of project a conversation with Kuvaka Tech might turn into.</p>
-    </div>
-    <div class="examples">
-      <div class="example-card">
-        <p class="tag">For a retail shop</p>
-        <p>Replace a WhatsApp order book with a simple online store, an inventory system, and a chatbot that answers "are you open" and "do you have stock" automatically.</p>
-      </div>
-      <div class="example-card">
-        <p class="tag">For a school</p>
-        <p>Reliable connectivity across campus, content filtering for student Wi-Fi, and a lightweight system for fee records and admin.</p>
-      </div>
-      <div class="example-card">
-        <p class="tag">For a farm or lodge</p>
-        <p>Solar-powered internet, CCTV for remote monitoring, and GPS tracking for vehicles, all checked in on from one phone.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="trust">
-      <div class="trust-item">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V5l7-3z" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h3>One partner, five divisions</h3><p>Connectivity, security, software, AI and smart devices, coordinated, not outsourced separately.</p></div>
-      </div>
-      <div class="trust-item">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-        <div><h3>Genuine hardware &amp; honest pricing</h3><p>No inflated markups, no disappearing after the sale.</p></div>
-      </div>
-      <div class="trust-item">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 13v-1a8 8 0 0 1 16 0v1" stroke="currentColor" stroke-width="1.7"/><rect x="2.5" y="13" width="5" height="6" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="16.5" y="13" width="5" height="6" rx="2" stroke="currentColor" stroke-width="1.7"/></svg></div>
-        <div><h3>Support you can trust</h3><p>We're here before, during and after your project, on WhatsApp, not a ticket queue.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="contact" id="contact">
-      <div>
-        <p class="eyebrow" style="color:#93c5fd;">Talk to Kuvaka</p>
-        <h2>Ready to build something <span class="accent">smarter?</span></h2>
-        <p>Tell us what you're working with: connectivity, security, a website, automation or all of it, and we'll help you figure out where to start.</p>
-        <ul class="contact-list">
-          <li>
-            <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.9-6.9L20 4l-1.1 3.9A7.96 7.96 0 0 1 20 12z" stroke="#fff" stroke-width="1.6"/><path d="M9 9.6c.2 2.6 2.6 5 5.2 5.2.9.1 1.1-.6 1.1-1l-.1-1-2-.5-.7.8a5 5 0 0 1-2.4-2.4l.8-.7-.5-2-1-.1c-.4 0-1.1.2-1 1.1" fill="#fff"/></svg></span>
-            <a href="https://wa.me/12035034159" target="_blank" rel="noopener">+1 203 503 4159</a>
-          </li>
-          <li>
-            <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.9-6.9L20 4l-1.1 3.9A7.96 7.96 0 0 1 20 12z" stroke="#fff" stroke-width="1.6"/><path d="M9 9.6c.2 2.6 2.6 5 5.2 5.2.9.1 1.1-.6 1.1-1l-.1-1-2-.5-.7.8a5 5 0 0 1-2.4-2.4l.8-.7-.5-2-1-.1c-.4 0-1.1.2-1 1.1" fill="#fff"/></svg></span>
-            <a href="https://wa.me/263775327671" target="_blank" rel="noopener">+263 77 532 7671</a>
-          </li>
-          <li>
-            <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.5 2.5 2.5 14.5 0 17M12 3.5c-2.5 2.5-2.5 14.5 0 17" stroke="#fff" stroke-width="1.4"/></svg></span>
-            <span>Kuvaka Tech: building smarter digital solutions for Africa</span>
-          </li>
-        </ul>
-      </div>
-      <div class="contact-cta">
-        <a class="btn btn-primary" href="https://wa.me/12035034159" target="_blank" rel="noopener">Talk to Kuvaka on WhatsApp</a>
-        <div class="delivery">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7h11v9H3z" stroke="#fff" stroke-width="1.5"/><path d="M14 10h4l3 3v3h-7v-6z" stroke="#fff" stroke-width="1.5"/><circle cx="7" cy="18" r="1.6" stroke="#fff" stroke-width="1.4"/><circle cx="17.5" cy="18" r="1.6" stroke="#fff" stroke-width="1.4"/></svg>
-          Serving clients nationwide
+        <a class="glass proj" data-g="web" href="https://prayermovementinternational.org" target="_blank" rel="noopener">
+          <span class="tag">Nonprofit website</span>
+          <h3>Prayer Movement International</h3>
+          <span class="sub">prayermovementinternational.org</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://bethel-international-ministries.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Church website</span>
+          <h3>Bethel International Ministries</h3>
+          <span class="sub">bethel-international-ministries.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://highmountcollege.com" target="_blank" rel="noopener">
+          <span class="tag">School website</span>
+          <h3>High Mount College</h3>
+          <span class="sub">highmountcollege.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://www.creativecollectivecoo.com" target="_blank" rel="noopener">
+          <span class="tag">Agency website</span>
+          <h3>Creative Collective Co.</h3>
+          <span class="sub">creativecollectivecoo.com</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://hatchgrow-poultry.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Company website</span>
+          <h3>HatchGrow Poultry</h3>
+          <span class="sub">hatchgrow-poultry.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://halo-mirrors.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Company website</span>
+          <h3>Halo Mirrors</h3>
+          <span class="sub">halo-mirrors.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="web" href="https://beth-poetry.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Poetry website</span>
+          <h3>Beth Poetry</h3>
+          <span class="sub">beth-poetry.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="events" href="https://mercy-tinashe.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Wedding website</span>
+          <h3>Mercy &amp; Tinashe Wedding</h3>
+          <span class="sub">mercy-tinashe.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="events" href="https://anotida-andrea.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Event website</span>
+          <h3>Anotida &amp; Andrea Lobolo</h3>
+          <span class="sub">anotida-andrea.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="glass proj" data-g="events" href="https://codewithjoe-wedding.vercel.app" target="_blank" rel="noopener">
+          <span class="tag">Invitation website</span>
+          <h3>Wedding Invitation Demo</h3>
+          <span class="sub">codewithjoe-wedding.vercel.app</span>
+          <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <div class="glass proj static" data-g="soon">
+          <span class="tag">Model agency website</span>
+          <h3>OP Modeling Agency</h3>
+          <span class="sub">Gweru</span>
+          <span class="pill">Coming soon</span>
         </div>
+        <div class="glass proj static" data-g="soon">
+          <span class="tag">Council portal</span>
+          <h3>Chiredzi Connect</h3>
+          <span class="sub">Chiredzi Town Council</span>
+          <span class="pill">Coming soon</span>
+        </div>
+        <div class="glass proj static" data-g="soon">
+          <span class="tag">School management system</span>
+          <h3>Melbourne Academy SMS</h3>
+          <span class="sub">Chiredzi</span>
+          <span class="pill">Coming soon</span>
+        </div>
+        <div class="glass proj static" data-g="soon">
+          <span class="tag">Football club website</span>
+          <h3>Johannes Academy</h3>
+          <span class="sub">Player registration</span>
+          <span class="pill">Coming soon</span>
+        </div>
+        <div class="glass proj static" data-g="soon">
+          <span class="tag">Printing &amp; branding website</span>
+          <h3>Flux Slym</h3>
+          <span class="sub">Harare</span>
+          <span class="pill">Coming soon</span>
+        </div>
+        <div class="glass proj static" data-g="soon">
+          <span class="tag">WhatsApp fintech bot</span>
+          <h3>WhatsApp Remit Bot</h3>
+          <span class="sub">PayPal and EcoCash quotes</span>
+          <span class="pill">Coming soon</span>
+        </div>
+        <div class="glass proj static" data-g="soon">
+          <span class="tag">Billing system</span>
+          <h3>CodewithJoe Admin</h3>
+          <span class="sub">Automatic card payments</span>
+          <span class="pill">Coming soon</span>
+        </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="whys">
+      <div class="glass why reveal"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 13l9 5 9-5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><h3>One partner, five divisions</h3><p>Connectivity, security, software, AI and smart devices, coordinated in one place.</p></div></div>
+      <div class="glass why reveal"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><h3>Honest pricing</h3><p>Genuine hardware, no inflated markups, no disappearing after the sale.</p></div></div>
+      <div class="glass why reveal"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" stroke="currentColor" stroke-width="1.7"/><rect x="2.5" y="13" width="5" height="6" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="16.5" y="13" width="5" height="6" rx="2" stroke="currentColor" stroke-width="1.7"/></svg></span><div><h3>Real support</h3><p>Before, during and after your project, on WhatsApp, not a ticket queue.</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="glass contact reveal">
+      <div>
+        <p class="eyebrow">Talk to Kuvaka</p>
+        <h2>Ready to build something smarter?</h2>
+        <p class="muted">Tell us what you're working with: connectivity, security, a website, automation or all of it, and we'll help you figure out where to start. We serve clients nationwide.</p>
       </div>
+      <ul class="contact-list">
+        <li><a href="https://wa.me/12035034159" target="_blank" rel="noopener"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.9-6.9L20 4l-1.1 3.9A7.96 7.96 0 0 1 20 12z" stroke="currentColor" stroke-width="1.7"/><path d="M9 9.6c.2 2.6 2.6 5 5.2 5.2.9.1 1.1-.6 1.1-1l-.1-1-2-.5-.7.8a5 5 0 0 1-2.4-2.4l.8-.7-.5-2-1-.1c-.4 0-1.1.2-1 1.1" fill="currentColor"/></svg></span><div><b>+1 203 503 4159</b><span>WhatsApp</span></div></a></li>
+        <li><a href="https://wa.me/263775327671" target="_blank" rel="noopener"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.9-6.9L20 4l-1.1 3.9A7.96 7.96 0 0 1 20 12z" stroke="currentColor" stroke-width="1.7"/><path d="M9 9.6c.2 2.6 2.6 5 5.2 5.2.9.1 1.1-.6 1.1-1l-.1-1-2-.5-.7.8a5 5 0 0 1-2.4-2.4l.8-.7-.5-2-1-.1c-.4 0-1.1.2-1 1.1" fill="currentColor"/></svg></span><div><b>+263 77 532 7671</b><span>WhatsApp, Zimbabwe</span></div></a></li>
+      </ul>
     </div>
   </section>
 </main>
 
-<footer>
-  <strong>Kuvaka Tech</strong>: building smarter digital solutions for Africa.
-  <div class="footer-links">
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+<footer class="wrap">
+  <div class="foot">
+    <span>&copy; 2026 Kuvaka Tech Pvt Ltd. Building smarter digital solutions for Africa.</span>
+    <nav><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></nav>
   </div>
-  <p class="copyright">&copy; 2026 Kuvaka Tech Pvt Ltd. All rights reserved.</p>
 </footer>
 
 <script>
 (function(){
-  var canvas = document.getElementById('bg-canvas');
-  if (!canvas) return;
-  var ctx = canvas.getContext('2d');
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var w, h, dpr, particles, raf;
+  var btn = document.getElementById('menu-btn'), nav = document.getElementById('mobile-nav');
+  function close(){ btn.setAttribute('aria-expanded','false'); nav.classList.remove('open'); }
+  btn.addEventListener('click', function(){
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open)); nav.classList.toggle('open', !open);
+  });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 860) close(); });
 
-  function resize(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function makeParticles(){
-    var count = Math.round((w * h) / 22000);
-    count = Math.max(28, Math.min(count, 90));
-    particles = [];
-    for (var i = 0; i < count; i++){
-      particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        r: Math.random() * 1.4 + 0.6
-      });
-    }
-  }
-
-  function step(){
-    ctx.clearRect(0, 0, w, h);
-    var linkDist = 130;
-
-    for (var i = 0; i < particles.length; i++){
-      var p = particles[i];
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-    }
-
-    for (var i = 0; i < particles.length; i++){
-      for (var j = i + 1; j < particles.length; j++){
-        var a = particles[i], b = particles[j];
-        var dx = a.x - b.x, dy = a.y - b.y;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < linkDist){
-          ctx.strokeStyle = 'rgba(147,197,253,' + (0.16 * (1 - dist / linkDist)) + ')';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    for (var i = 0; i < particles.length; i++){
-      var p = particles[i];
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(191,219,254,0.55)';
-      ctx.fill();
-    }
-
-    raf = requestAnimationFrame(step);
-  }
-
-  function start(){
-    resize();
-    makeParticles();
-    if (raf) cancelAnimationFrame(raf);
-    if (reduceMotion){
-      step();
-      cancelAnimationFrame(raf);
-    } else {
-      step();
-    }
-  }
-
-  window.addEventListener('resize', start);
-  start();
-})();
-
-(function(){
-  var toggle = document.getElementById('menu-toggle');
-  var nav = document.getElementById('mobile-nav');
-  if (!toggle || !nav) return;
-
-  function closeMenu(){
-    toggle.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('open');
-  }
-
-  toggle.addEventListener('click', function(){
-    var isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!isOpen));
-    nav.classList.toggle('open', !isOpen);
+  var buttons = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('#projects .proj');
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-f');
+      buttons.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      cards.forEach(function(c){ c.hidden = !(f === 'all' || c.getAttribute('data-g') === f); });
+    });
   });
 
-  nav.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', closeMenu);
-  });
-
-  window.addEventListener('resize', function(){
-    if (window.innerWidth > 880) closeMenu();
-  });
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
 })();
 </script>
-
 </body>
 </html>
