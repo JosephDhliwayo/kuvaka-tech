@@ -378,6 +378,11 @@
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
   @media (hover:hover){ .work-card:hover{ border-color: var(--teal-500); transform: translateY(-3px); } }
+  .work-grid.tight{ margin-bottom: 0; }
+  .work-group{ margin: 34px 0 14px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+  .section-head + .work-group{ margin-top: 0; }
+  .work-card .status{ flex-shrink:0; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); }
+  @media (hover:hover){ .work-card.static:hover{ border-color: var(--line); transform: none; } }
   .work-card .row{ display:flex; align-items:center; justify-content:space-between; gap: 10px; }
   .work-card .tag{ font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; color: var(--teal-600); text-transform: uppercase; }
   .work-card .ext{ color: var(--ink-soft); flex-shrink:0; transition: transform 0.2s ease, color 0.2s ease; }
@@ -811,9 +816,10 @@
     <div class="section-head">
       <p class="eyebrow">Our work</p>
       <h2>Projects &amp; platforms we've built</h2>
-      <p class="lede">A selection of applications, stores and websites built and maintained by Kuvaka Tech.</p>
+      <p class="lede">Applications, business systems and websites built and maintained by Kuvaka Tech, plus what we're building next.</p>
     </div>
-    <div class="work-grid">
+    <p class="work-group">Apps &amp; platforms</p>
+    <div class="work-grid tight">
       <a class="work-card" href="https://www.pekugara.com" target="_blank" rel="noopener">
         <div class="row">
           <span class="tag">Rental Marketplace App</span>
@@ -822,6 +828,65 @@
         <h3>Pekugara</h3>
         <p class="url">pekugara.com</p>
       </a>
+      <a class="work-card" href="https://applyandrise.com" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Jobs &amp; Scholarships Platform</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>ApplyAndRise</h3>
+        <p class="url">applyandrise.com</p>
+      </a>
+      <a class="work-card" href="https://onpointmetamedia.com" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Radio, Podcasts &amp; News</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>On Point Meta Media</h3>
+        <p class="url">onpointmetamedia.com</p>
+      </a>
+      <a class="work-card" href="https://head2head-zeta.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Betting Platform</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Head2Head</h3>
+        <p class="url">head2head-zeta.vercel.app</p>
+      </a>
+      <a class="work-card" href="https://campus-circle-snowy.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Student App</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Campus Circle</h3>
+        <p class="url">campus-circle-snowy.vercel.app</p>
+      </a>
+      <a class="work-card" href="https://global-social-affair.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Dating Platform</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Global Social Affair</h3>
+        <p class="url">global-social-affair.vercel.app</p>
+      </a>
+      <a class="work-card" href="https://whatsapp-transfer-bot.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">WhatsApp Fintech Bot</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>WhatsApp Transfer Bot</h3>
+        <p class="url">whatsapp-transfer-bot.vercel.app</p>
+      </a>
+      <a class="work-card" href="https://thefrontlinezw.com" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">News Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>The Frontline</h3>
+        <p class="url">thefrontlinezw.com</p>
+      </a>
+    </div>
+    <p class="work-group">Business systems</p>
+    <div class="work-grid tight">
       <a class="work-card" href="https://gatagadgets.store" target="_blank" rel="noopener">
         <div class="row">
           <span class="tag">Retail Management Platform</span>
@@ -830,6 +895,49 @@
         <h3>Gata Gadgets</h3>
         <p class="url">gatagadgets.store</p>
       </a>
+      <a class="work-card" href="https://supasave-grill.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Restaurant Website &amp; POS</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Supasave Grill</h3>
+        <p class="url">supasave-grill.vercel.app</p>
+      </a>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">Hosting Billing System</span>
+          <span class="status">Private</span>
+        </div>
+        <h3>Kuvaka Admin</h3>
+        <p class="url">Client portal &amp; billing</p>
+      </div>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">Car Trading App</span>
+          <span class="status">Private</span>
+        </div>
+        <h3>Beta Motors</h3>
+        <p class="url">Leads, stock &amp; profit</p>
+      </div>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">AI Threat Detection</span>
+          <span class="status">Research</span>
+        </div>
+        <h3>AURA</h3>
+        <p class="url">User risk analytics</p>
+      </div>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">Trading Bot</span>
+          <span class="status">Private</span>
+        </div>
+        <h3>Mukoko Trading Bot</h3>
+        <p class="url">MetaTrader 5 automation</p>
+      </div>
+    </div>
+    <p class="work-group">Websites</p>
+    <div class="work-grid tight">
       <a class="work-card" href="https://globalwebsitesolutions.com" target="_blank" rel="noopener">
         <div class="row">
           <span class="tag">Website</span>
@@ -878,6 +986,133 @@
         <h3>Prayer Movement International</h3>
         <p class="url">prayermovementinternational.org</p>
       </a>
+      <a class="work-card" href="https://bethel-international-ministries.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Church Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Bethel International Ministries</h3>
+        <p class="url">bethel-international-ministries.vercel.app</p>
+      </a>
+      <a class="work-card" href="https://highmountcollege.com" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">School Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>High Mount College</h3>
+        <p class="url">highmountcollege.com</p>
+      </a>
+      <a class="work-card" href="https://www.creativecollectivecoo.com" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Agency Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Creative Collective Co.</h3>
+        <p class="url">creativecollectivecoo.com</p>
+      </a>
+      <a class="work-card" href="https://hatchgrow-poultry.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>HatchGrow Poultry</h3>
+        <p class="url">hatchgrow-poultry.vercel.app</p>
+      </a>
+      <a class="work-card" href="https://halo-mirrors.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Halo Mirrors</h3>
+        <p class="url">halo-mirrors.vercel.app</p>
+      </a>
+      <a class="work-card" href="https://beth-poetry.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Poetry Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Beth Poetry</h3>
+        <p class="url">beth-poetry.vercel.app</p>
+      </a>
+    </div>
+    <p class="work-group">Event &amp; invitation sites</p>
+    <div class="work-grid tight">
+      <a class="work-card" href="https://mercy-tinashe.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Wedding Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Mercy &amp; Tinashe Wedding</h3>
+        <p class="url">mercy-tinashe.vercel.app</p>
+      </a>
+      <a class="work-card" href="https://anotida-andrea.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Event Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Anotida &amp; Andrea Lobolo</h3>
+        <p class="url">anotida-andrea.vercel.app</p>
+      </a>
+      <a class="work-card" href="https://codewithjoe-wedding.vercel.app" target="_blank" rel="noopener">
+        <div class="row">
+          <span class="tag">Invitation Website</span>
+          <svg class="ext" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Wedding Invitation Demo</h3>
+        <p class="url">codewithjoe-wedding.vercel.app</p>
+      </a>
+    </div>
+    <p class="work-group">Coming soon</p>
+    <div class="work-grid">
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">Model Agency Website</span>
+        </div>
+        <h3>OP Modeling Agency</h3>
+        <p class="url">Gweru</p>
+      </div>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">Council Portal</span>
+        </div>
+        <h3>Chiredzi Connect</h3>
+        <p class="url">Chiredzi Town Council</p>
+      </div>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">School Management System</span>
+        </div>
+        <h3>Melbourne Academy SMS</h3>
+        <p class="url">Chiredzi</p>
+      </div>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">Football Club Website</span>
+        </div>
+        <h3>Johannes Academy</h3>
+        <p class="url">Player registration</p>
+      </div>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">Printing &amp; Branding Website</span>
+        </div>
+        <h3>Flux Slym</h3>
+        <p class="url">Harare</p>
+      </div>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">WhatsApp Fintech Bot</span>
+        </div>
+        <h3>WhatsApp Remit Bot</h3>
+        <p class="url">PayPal &amp; EcoCash quotes</p>
+      </div>
+      <div class="work-card static">
+        <div class="row">
+          <span class="tag">Billing System</span>
+        </div>
+        <h3>CodewithJoe Admin</h3>
+        <p class="url">Automatic card payments</p>
+      </div>
     </div>
 
     <div class="case-study">
