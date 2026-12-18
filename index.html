@@ -8,9 +8,10 @@
 <meta name="theme-color" content="#0d1b3d" />
 <meta property="og:title" content="Kuvaka Tech" />
 <meta property="og:description" content="Websites, apps, AI automation, cybersecurity, smart technology and connectivity for businesses, schools, homes, farms and NGOs." />
-<meta property="og:image" content="https://kuvaka.tech/logo.png" />
-<link rel="icon" href="logo-icon.png" type="image/png" />
-<link rel="apple-touch-icon" href="logo-icon.png" />
+<meta property="og:image" content="https://kuvaka.tech/logo-full-dark.png" />
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48" />
+<link rel="icon" href="favicon.png" type="image/png" sizes="512x512" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -78,9 +79,8 @@
   .site-header{ position:sticky; top:14px; z-index:30; margin-top:14px; }
   .bar{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 10px 10px 16px; border-radius:999px; }
   .logo{ display:flex; align-items:center; gap:10px; text-decoration:none; }
-  .logo img{ width:38px; height:38px; border-radius:10px; border:1px solid var(--edge-soft); }
-  .logo strong{ display:block; font-size:1rem; letter-spacing:-.01em; }
-  .logo small{ display:block; font-size:.62rem; letter-spacing:.08em; color:var(--ink-faint); }
+  .logo img{ height:40px; width:auto; }
+  @media (max-width:420px){ .logo img{ height:34px; } }
   .nav{ display:flex; gap:4px; list-style:none; margin:0; padding:0; }
   .nav a{ display:block; padding:8px 14px; border-radius:999px; text-decoration:none; font-size:.92rem; font-weight:600; color:var(--ink-soft); transition:background .15s, color .15s; }
   @media (hover:hover){ .nav a:hover{ background:rgba(255,255,255,.08); color:var(--ink); } }
@@ -241,6 +241,8 @@
 
   footer{ padding:clamp(48px,7vw,80px) 0 36px; }
   .foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:24px; border-top:1px solid var(--edge-soft); font-size:.86rem; color:var(--ink-faint); }
+  .foot-brand{ display:flex; flex-direction:column; gap:12px; }
+  .foot-brand img{ height:34px; width:auto; }
   .foot nav{ display:flex; gap:18px; }
   .foot a{ text-decoration:none; color:var(--ink-soft); }
   @media (hover:hover){ .foot a:hover{ color:var(--ink); } }
@@ -256,7 +258,7 @@
 
 <header class="site-header wrap">
   <div class="glass bar">
-    <a class="logo" href="#top"><img src="logo-icon.png" alt="" width="38" height="38" /><div><strong>Kuvaka Tech</strong><small>Pvt Ltd</small></div></a>
+    <a class="logo" href="#top" aria-label="Kuvaka Tech Pvt Ltd, home"><img src="logo-header.png" alt="Kuvaka Tech Pvt Ltd" width="556" height="104" /></a>
     <ul class="nav"><li><a href="#services">Services</a></li><li><a href="#work">Our work</a></li><li><a href="#starter">Pricing</a></li><li><a href="#contact">Contact</a></li></ul>
     <div class="bar-actions">
       <a class="btn btn-primary btn-sm" href="https://wa.me/12035034159" target="_blank" rel="noopener">Talk to Kuvaka</a>
@@ -685,7 +687,7 @@
 
 <footer class="wrap">
   <div class="foot">
-    <span>&copy; 2026 Kuvaka Tech Pvt Ltd. Building smarter digital solutions for Africa.</span>
+    <div class="foot-brand"><img src="logo-header.png" alt="Kuvaka Tech Pvt Ltd" width="556" height="104" loading="lazy" /><span>&copy; 2026 Kuvaka Tech Pvt Ltd. Building smarter digital solutions for Africa.</span></div>
     <nav><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></nav>
   </div>
 </footer>
