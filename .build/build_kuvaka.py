@@ -10,7 +10,7 @@ def esc(t):
 CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.9-6.9L20 4l-1.1 3.9A7.96 7.96 0 0 1 20 12z" stroke="currentColor" stroke-width="1.7"/><path d="M9 9.6c.2 2.6 2.6 5 5.2 5.2.9.1 1.1-.6 1.1-1l-.1-1-2-.5-.7.8a5 5 0 0 1-2.4-2.4l.8-.7-.5-2-1-.1c-.4 0-1.1.2-1 1.1" fill="currentColor"/></svg>'
+WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9.5 8.8c0 3.2 2.5 5.7 5.7 5.7l1-1.4-1.9-1-.9.7a3.6 3.6 0 0 1-2.2-2.2l.7-.9-1-1.9z"/></svg>'
 
 ICONS = {
  "ai": '<rect x="6" y="6" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><circle cx="9.5" cy="11" r="1.1" fill="currentColor"/><circle cx="14.5" cy="11" r="1.1" fill="currentColor"/><path d="M9 15h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
@@ -261,6 +261,9 @@ CSS = r"""
 
   /* header */
   .site-header{ position:sticky; top:14px; z-index:30; margin-top:14px; }
+  /* cover the strip above the floating header so scrolled content doesn't peek through */
+  body::before{ content:""; position:fixed; top:0; left:0; right:0; height:34px; z-index:29; pointer-events:none; background:linear-gradient(160deg,var(--bg-1) 0%,var(--bg-2) 50%,var(--bg-3) 100%) fixed; -webkit-mask-image:linear-gradient(#000 14px,transparent); mask-image:linear-gradient(#000 14px,transparent); }
+  .site-header .bar{ background:linear-gradient(180deg,rgba(18,34,74,.92),rgba(10,22,52,.9)); backdrop-filter:blur(22px) saturate(150%); -webkit-backdrop-filter:blur(22px) saturate(150%); }
   .bar{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 10px 10px 16px; border-radius:999px; }
   .logo{ display:flex; align-items:center; gap:10px; text-decoration:none; }
   .logo img{ height:40px; width:auto; }
@@ -425,8 +428,8 @@ CSS = r"""
 
   footer{ padding:clamp(48px,7vw,80px) 0 36px; }
   .foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:24px; border-top:1px solid var(--edge-soft); font-size:.86rem; color:var(--ink-faint); }
-  .foot-brand{ display:flex; flex-direction:column; gap:12px; }
-  .foot-brand img{ height:34px; width:auto; }
+  .foot-brand{ display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+  .foot-brand img{ height:34px; width:auto; max-width:none; }
   .foot nav{ display:flex; gap:18px; }
   .foot a{ text-decoration:none; color:var(--ink-soft); }
   @media (hover:hover){ .foot a:hover{ color:var(--ink); } }
@@ -473,7 +476,7 @@ def build():
 
 <header class="site-header wrap">
   <div class="glass bar">
-    <a class="logo" href="#top" aria-label="Kuvaka Tech Pvt Ltd, home"><img src="logo-header.png" alt="Kuvaka Tech Pvt Ltd" width="556" height="104" /></a>
+    <a class="logo" href="#top" aria-label="Kuvaka Tech Pvt Ltd, home"><img src="logo-header.png" alt="Kuvaka Tech Pvt Ltd" width="557" height="104" /></a>
     <ul class="nav">{nav}</ul>
     <div class="bar-actions">
       <a class="btn btn-primary btn-sm" href="{WA1}" target="_blank" rel="noopener">Talk to Kuvaka</a>
@@ -585,7 +588,7 @@ def build():
 
 <footer class="wrap">
   <div class="foot">
-    <div class="foot-brand"><img src="logo-header.png" alt="Kuvaka Tech Pvt Ltd" width="556" height="104" loading="lazy" /><span>&copy; 2026 Kuvaka Tech Pvt Ltd. Building smarter digital solutions for Africa.</span></div>
+    <div class="foot-brand"><img src="logo-header.png" alt="Kuvaka Tech Pvt Ltd" width="557" height="104" loading="lazy" /><span>&copy; 2026 Kuvaka Tech Pvt Ltd. Building smarter digital solutions for Africa.</span></div>
     <nav><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></nav>
   </div>
 </footer>
